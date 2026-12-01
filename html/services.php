@@ -115,45 +115,70 @@ public_header('Services', 'services');
   <section class="py-16 lg:py-24">
     <div class="max-w-7xl mx-auto px-6">
       <div class="text-center mb-16 reveal">
-        <span class="text-emerald-600 font-bold tracking-[0.3em] uppercase text-[10px]">Adventure Awaits</span>
-        <h2 class="serif text-4xl md:text-5xl text-gray-900 mt-3 font-bold">Mountain Activities</h2>
+        <span class="text-emerald-600 font-bold tracking-[0.3em] uppercase text-[10px]">Things to do</span>
+        <h2 class="serif text-4xl md:text-5xl text-gray-900 mt-3 font-bold">Activities &amp; Experiences</h2>
         <p class="text-gray-500 mt-4 max-w-2xl mx-auto">Explore the natural wonders of Hamtic with our curated outdoor
           experiences.</p>
       </div>
 
-      <div class="grid md:grid-cols-3 gap-8">
-        <div class="reveal service-card bg-white rounded-3xl p-6 sm:p-8 border border-emerald-900/10 shadow-sm hover:shadow-xl">
-          <div class="w-14 h-14 rounded-2xl bg-emerald-100 flex items-center justify-center text-emerald-600 mb-6">
-            <i class="fas fa-hiking text-2xl"></i>
-          </div>
-          <h3 class="text-xl font-bold text-gray-900 mb-3">Mountain Hiking</h3>
-          <p class="text-gray-500 text-sm leading-relaxed mb-4">Guided treks through scenic trails with panoramic
-            viewdecks and the famous sea of clouds.</p>
-          <span class="text-emerald-600 font-bold text-sm">Included with entry</span>
-        </div>
-        
-
-        <div class="reveal service-card bg-white rounded-3xl p-6 sm:p-8 border border-emerald-900/10 shadow-sm hover:shadow-xl"
-          style="transition-delay: 100ms;">
-          <div class="w-14 h-14 rounded-2xl bg-emerald-100 flex items-center justify-center text-emerald-600 mb-6">
-            <i class="fas fa-water text-2xl"></i>
-          </div>
-          <h3 class="text-xl font-bold text-gray-900 mb-3">Spring Pool Access</h3>
-          <p class="text-gray-500 text-sm leading-relaxed mb-4">Unlimited access to our natural spring-fed pools.
-            Chemical-free and constantly refreshed.</p>
-          <span class="text-emerald-600 font-bold text-sm">Included with entry</span>
-        </div>
-
-        <div class="reveal service-card bg-white rounded-3xl p-6 sm:p-8 border border-emerald-900/10 shadow-sm hover:shadow-xl"
-          style="transition-delay: 200ms;">
-          <div class="w-14 h-14 rounded-2xl bg-emerald-100 flex items-center justify-center text-emerald-600 mb-6">
-            <i class="fas fa-campground text-2xl"></i>
-          </div>
-          <h3 class="text-xl font-bold text-gray-900 mb-3">Recreational Activities</h3>
-          <p class="text-gray-500 text-sm leading-relaxed mb-4">Enjoy a  relaxing activities at the resort, including karaoke, a sports court for basketball and volleyball, and billiards for casual play.</p>
-          <span class="text-emerald-600 font-bold text-sm">Included with entry</span>
-        </div>
+      <?php
+      // Things to do: one photo per activity, no photo used twice. AI illustrations are labelled like on the gallery page.
+      $activities = [
+          ['Mountain Hiking', 'adventure', 'fa-person-hiking', 'hiking.webp', 'Guided treks through scenic trails with panoramic viewdecks and the famous sea of clouds.', 'Included with entry', true, false],
+          ['Spring Pool Access', 'water', 'fa-water', 'gallery6.webp', 'Natural spring-fed pools, chemical-free and constantly refreshed.', 'Included with entry', false, false],
+          ['Recreational Activities', 'relax', 'fa-volleyball', 'gallery2.webp', 'Karaoke, a sports court for basketball and volleyball, and billiards for casual play.', 'Included with entry', false, false],
+          ['Sea of Clouds Sunrise', 'adventure', 'fa-cloud-sun', 'ai-sea-of-clouds.webp', 'Catch dawn from the ridge as low clouds fill the valleys below.', '', true, true],
+          ['Forest Trekking', 'adventure', 'fa-tree', 'ai-forest-trail.webp', 'Fern-lined forest paths with cool shade and birdsong.', '', false, true],
+          ['Stargazing Nights', 'relax', 'fa-star', 'ai-starry-ridge.webp', 'Dark mountain skies, far from city lights, for the Milky Way.', '', false, true],
+          ['Boodle Picnic', 'food', 'fa-utensils', 'ai-boodle-picnic.webp', 'Bring your own food and share a boodle feast on banana leaves.', '', false, true],
+          ['Picnic Grounds', 'food', 'fa-umbrella-beach', 'tables.webp', 'Shaded tables on the lawn for family meals and gatherings.', '', false, false],
+          ['Poolside Lounging', 'water', 'fa-umbrella', 'outstorygallery.webp', 'Colorful umbrellas and palm shade right beside the pool.', '', false, false],
+          ['Family Pool', 'water', 'fa-person-swimming', 'pool1.webp', 'Open-air pool with floaters, framed by coconut trees.', '', false, false],
+          ['Mountain Coffee', 'food', 'fa-mug-hot', 'ai-coffee-view.webp', 'Slow mornings with a warm cup and misty ridges in view.', '', false, true],
+          ['Golden Hour Walks', 'relax', 'fa-sun', 'moutain.webp', 'Evening strolls across open fields as the sun goes down.', '', false, false],
+          ['Garden Ride', 'adventure', 'fa-bicycle', 'gallery3.webp', 'Explore the green grounds on two wheels.', '', false, false],
+      ];
+      $categories = ['all' => 'All', 'adventure' => 'Adventure', 'water' => 'Pools', 'food' => 'Food & picnic', 'relax' => 'Relax'];
+      ?>
+      <div class="flex flex-wrap justify-center gap-2 mb-10" role="group" aria-label="Filter activities" data-activity-filters hidden>
+        <?php foreach ($categories as $key => $label): ?>
+        <button type="button" data-filter="<?= $key ?>" aria-pressed="<?= $key === 'all' ? 'true' : 'false' ?>" class="min-h-[44px] px-5 rounded-full border text-sm font-bold transition-colors border-emerald-900/15 text-emerald-900 hover:bg-emerald-50 aria-pressed:bg-emerald-700 aria-pressed:text-white aria-pressed:border-emerald-700"><?= h($label) ?></button>
+        <?php endforeach; ?>
       </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 lg:grid-flow-dense gap-6">
+        <?php foreach ($activities as [$name, $cat, $icon, $photo, $text, $tag, $wide, $ai]): ?>
+        <article data-activity="<?= $cat ?>" class="service-card group bg-white rounded-3xl overflow-hidden border border-emerald-900/10 shadow-sm hover:shadow-xl flex flex-col<?= $wide ? ' lg:col-span-2' : '' ?>">
+          <div class="relative h-56 overflow-hidden bg-emerald-50">
+            <img src="../images/<?= $photo ?>" alt="<?= h($name) ?>" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition duration-700">
+            <span class="absolute top-4 left-4 w-11 h-11 rounded-2xl bg-white/95 text-emerald-700 grid place-items-center shadow"><i class="fas <?= $icon ?>" aria-hidden="true"></i></span>
+            <?php if ($ai): ?><span class="absolute bottom-3 right-3 px-2.5 py-1 rounded-full bg-black/55 text-white text-[10px] font-semibold">AI illustration</span><?php endif; ?>
+          </div>
+          <div class="p-6 flex flex-col gap-2 flex-1">
+            <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-emerald-600"><?= h($categories[$cat]) ?></p>
+            <h3 class="text-xl font-bold text-gray-900"><?= h($name) ?></h3>
+            <p class="text-gray-500 text-sm leading-relaxed"><?= h($text) ?></p>
+            <?php if ($tag !== ''): ?><span class="mt-auto pt-2 inline-flex items-center gap-1.5 text-emerald-700 font-bold text-sm"><i class="fas fa-circle-check" aria-hidden="true"></i><?= h($tag) ?></span><?php endif; ?>
+          </div>
+        </article>
+        <?php endforeach; ?>
+      </div>
+      <script>
+        // Category chips appear only with JavaScript; without it every activity stays visible.
+        (function () {
+          var bar = document.querySelector('[data-activity-filters]');
+          if (!bar) return;
+          bar.hidden = false;
+          bar.addEventListener('click', function (e) {
+            var btn = e.target.closest('[data-filter]');
+            if (!btn) return;
+            bar.querySelectorAll('[data-filter]').forEach(function (b) { b.setAttribute('aria-pressed', String(b === btn)); });
+            document.querySelectorAll('[data-activity]').forEach(function (card) {
+              card.hidden = btn.dataset.filter !== 'all' && card.dataset.activity !== btn.dataset.filter;
+            });
+          });
+        })();
+      </script>
     </div>
   </section>
 

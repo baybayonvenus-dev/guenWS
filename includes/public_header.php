@@ -23,7 +23,7 @@ function public_header(string $title, string $active, string $extraHead = ''): v
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title><?= h($title) ?> - Lagalag Mountain Resort</title>
   <link rel="icon" type="image/svg+xml" href="../images/logo-mark.svg">
-  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="../assets/site.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@300;400;500;600;700&family=Montserrat:ital,wght@1,800&display=swap" rel="stylesheet">
   <style>
@@ -51,9 +51,16 @@ function public_header(string $title, string $active, string $extraHead = ''): v
     .photo-hero .text-emerald-600, .photo-hero .text-emerald-700, .photo-hero .text-emerald-800, .photo-hero .text-gray-500 { color: #6ee7b7 !important; }
     .photo-hero .hero-note { position: absolute; right: 16px; bottom: 10px; font-size: 11px; color: rgba(255, 255, 255, .55) !important; }
     @media (prefers-reduced-motion: reduce) { .photo-hero::before { animation: none; } }
+    .lg-swal-toast { font-family: 'Inter', sans-serif !important; border-radius: 16px !important; box-shadow: 0 18px 40px -12px rgba(6, 78, 59, .35) !important; }
+    .lg-swal-toast .swal2-title { font-size: 14px !important; font-weight: 600 !important; color: #064e3b !important; }
+    .lg-swal-toast .swal2-timer-progress-bar { background: #10b981 !important; }
+    .lg-swal-dialog { font-family: 'Inter', sans-serif !important; border-radius: 24px !important; }
+    .lg-swal-dialog .swal2-confirm, .lg-swal-dialog .swal2-cancel { border-radius: 9999px !important; padding: 10px 22px !important; font-weight: 700 !important; }
   </style>
   <link rel="stylesheet" href="../assets/notifications.css">
   <script src="../assets/notifications.js" defer></script>
+  <script src="../assets/vendor/sweetalert2.all.min.js" defer></script>
+  <script src="../assets/ui.js" defer></script>
   <?= $extraHead ?>
 </head>
 
@@ -151,9 +158,11 @@ function public_footer(): void
     </div>
   </footer>
 
+  <?php if (!in_array(basename((string) ($_SERVER['SCRIPT_NAME'] ?? '')), ['book.php', 'my-bookings.php', 'status.php'], true)): // pages that already lead the booking ?>
   <a href="book.php" class="md:hidden fixed bottom-4 left-4 right-20 z-40 flex items-center justify-center gap-2 min-h-[48px] bg-emerald-700 text-white rounded-full font-bold uppercase tracking-wider text-sm shadow-lg shadow-emerald-900/30 active:scale-95 transition-transform">
     <i class="fas fa-calendar-check" aria-hidden="true"></i> Reserve
   </a>
+  <?php endif; ?>
 
   <button id="backToTop" aria-label="Back to top"
     class="fixed bottom-4 right-4 md:bottom-6 md:right-6 z-50 w-12 h-12 rounded-full bg-emerald-700 text-white shadow-lg shadow-emerald-900/30 flex items-center justify-center cursor-pointer border border-emerald-600/50">
@@ -201,7 +210,7 @@ function public_flash(?array $flash): void
     }
     $ok = $flash['type'] === 'success';
     ?>
-  <div role="<?= $ok ? 'status' : 'alert' ?>" class="max-w-3xl mx-auto mt-6 px-6">
+  <div role="<?= $ok ? 'status' : 'alert' ?>" class="max-w-3xl mx-auto mt-6 px-6" data-flash="<?= $ok ? 'success' : 'error' ?>" data-msg="<?= h($flash['msg']) ?>">
     <div class="flex items-start gap-3 rounded-2xl px-5 py-4 border <?= $ok ? 'bg-emerald-50 border-emerald-200 text-emerald-800' : 'bg-red-50 border-red-200 text-red-800' ?>">
       <i class="fas <?= $ok ? 'fa-circle-check' : 'fa-circle-exclamation' ?> mt-0.5" aria-hidden="true"></i>
       <p class="text-sm font-medium"><?= h($flash['msg']) ?></p>

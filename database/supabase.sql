@@ -24,8 +24,8 @@ create table admins (
   password_hash varchar(255) not null,
   display_name varchar(100) not null,
   failed_attempts integer not null default 0,
-  locked_until timestamp null,
-  created_at timestamp not null default current_timestamp
+  locked_until timestamp(0) null,
+  created_at timestamp(0) not null default current_timestamp
 );
 
 create table units (
@@ -54,15 +54,15 @@ create table guests (
   email varchar(150) not null unique,
   phone varchar(20) not null,
   password_hash varchar(255) not null,
-  email_verified_at timestamp null,
+  email_verified_at timestamp(0) null,
   otp_hash varchar(255) null,
   otp_purpose varchar(10) null check (otp_purpose in ('verify', 'reset')),
-  otp_expires_at timestamp null,
-  otp_sent_at timestamp null,
+  otp_expires_at timestamp(0) null,
+  otp_sent_at timestamp(0) null,
   otp_attempts smallint not null default 0 check (otp_attempts >= 0),
   failed_attempts integer not null default 0,
-  locked_until timestamp null,
-  created_at timestamp not null default current_timestamp
+  locked_until timestamp(0) null,
+  created_at timestamp(0) not null default current_timestamp
 );
 
 create table reservations (
@@ -83,9 +83,9 @@ create table reservations (
   total numeric(10,2) not null,
   status varchar(10) not null default 'pending' check (status in ('pending', 'confirmed', 'declined')),
   admin_note text null,
-  decided_at timestamp null,
-  created_at timestamp not null default current_timestamp,
-  updated_at timestamp not null default current_timestamp,
+  decided_at timestamp(0) null,
+  created_at timestamp(0) not null default current_timestamp,
+  updated_at timestamp(0) not null default current_timestamp,
   constraint fk_reservations_unit foreign key (unit_id) references units(id),
   constraint fk_reservations_guest foreign key (guest_id) references guests(id) on delete set null
 );
@@ -111,7 +111,7 @@ create table messages (
   phone varchar(20) null,
   message text not null,
   is_read smallint not null default 0 check (is_read in (0, 1)),
-  created_at timestamp not null default current_timestamp
+  created_at timestamp(0) not null default current_timestamp
 );
 
 create table message_replies (
@@ -124,8 +124,8 @@ create table message_replies (
   body text not null,
   request_token char(64) not null unique,
   status varchar(10) not null default 'sending' check (status in ('sending', 'sent', 'failed', 'demo')),
-  created_at timestamp not null default current_timestamp,
-  sent_at timestamp null,
+  created_at timestamp(0) not null default current_timestamp,
+  sent_at timestamp(0) null,
   constraint fk_message_replies_message foreign key (message_id) references messages(id) on delete cascade,
   constraint fk_message_replies_admin foreign key (admin_id) references admins(id) on delete set null
 );
@@ -140,8 +140,8 @@ create table notifications (
   title varchar(160) not null,
   body text not null,
   target_path varchar(255) not null,
-  created_at timestamp not null default current_timestamp,
-  read_at timestamp null,
+  created_at timestamp(0) not null default current_timestamp,
+  read_at timestamp(0) null,
   constraint fk_notifications_admin foreign key (admin_id) references admins(id) on delete cascade,
   constraint fk_notifications_guest foreign key (guest_id) references guests(id) on delete cascade,
   constraint uq_notifications_admin_event unique (admin_id, event_key),
@@ -160,12 +160,21 @@ create table gallery_photos (
   subtitle varchar(160) null,
   category varchar(20) not null check (category in ('nature', 'activities', 'accommodations')),
   sort_order integer not null default 0,
-  created_at timestamp not null default current_timestamp
+  created_at timestamp(0) not null default current_timestamp
 );
+
+-- PHP sessions (includes/session.php): on Vercel local files do not last, so sign-ins are kept here.
+create table sessions (
+  id varchar(128) primary key,
+  data text not null,
+  updated_at integer not null
+);
+create index idx_sessions_updated_at on sessions (updated_at);
 
 -- Supabase publishes the public schema through its REST API (anon key). Row level security with no policies
 -- closes that API for every table, so nobody can read guests or password hashes through it.
--- The PHP app connects directly as the table owner (the postgres user), which row level security does not restrict.
+-- The PHP site connects as its own role, lagalag_app, which gets a policy on every table (see the end of this file).
+alter table sessions enable row level security;
 alter table admins enable row level security;
 alter table units enable row level security;
 alter table settings enable row level security;
@@ -224,3 +233,11 @@ insert into gallery_photos (file_path, caption, subtitle, category, sort_order) 
 ('images/ai-coffee-view.webp', 'Mountain Coffee', 'AI illustration · native brew with a view', 'nature', 18);
 
 commit;
+
+-- Database user for the PHP site. Run once after this file, with your own strong password (never commit it):
+--   create role lagalag_app with login password 'YOUR-PASSWORD';
+--   grant usage on schema public to lagalag_app;
+--   grant select, insert, update, delete on all tables in schema public to lagalag_app;
+--   grant usage, select on all sequences in schema public to lagalag_app;
+--   create policy lagalag_app_all on <table> for all to lagalag_app using (true) with check (true);  -- for each of the 10 tables
+-- Vercel's DATABASE_URL then is postgresql://lagalag_app.<project-ref>:YOUR-PASSWORD@<pooler host>:5432/postgres

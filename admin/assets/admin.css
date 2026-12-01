@@ -1527,6 +1527,7 @@ body.admin-app-page {
   border: 1px solid var(--cw-border);
   border-radius: 10px;
   overflow-x: auto;
+  position: relative; /* absolute children (cell tooltips, sr-only labels) scroll and clip with the table instead of widening the page */
   -webkit-overflow-scrolling: touch;
 }
 
@@ -1897,6 +1898,7 @@ body.admin-app-page {
 .admin-app-page .content-wrap .adm-chart-scroll {
   max-width: 100%;
   overflow-x: auto;
+  position: relative; /* keeps absolute .sr-only labels inside the scroll area */
   -webkit-overflow-scrolling: touch;
   padding-bottom: 4px;
 }

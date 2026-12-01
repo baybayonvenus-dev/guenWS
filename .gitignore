@@ -6,3 +6,10 @@ database/saved/
 storage/*.log
 # Coding-agent working notes
 .superpowers/
+# Private: Supabase database password
+.env
+# Vercel CLI project link
+.vercel
+
+.vercel
+.env*

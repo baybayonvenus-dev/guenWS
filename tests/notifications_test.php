@@ -118,14 +118,16 @@ test('event insertion deduplicates and rejects unsafe targets and unknown recipi
     eq(null, add_notification('unknown', $adminId, 'bad-role', $data));
 });
 
-test('notification schema upgrade preserves existing rows and is idempotent', function () {
+// MySQL-only: database/*.php upgrade helpers use SHOW TABLES. Supabase gets its schema from database/supabase.sql.
+if (db()->getAttribute(PDO::ATTR_DRIVER_NAME) === 'mysql') test('notification schema upgrade preserves existing rows and is idempotent', function () {
     require_once __DIR__ . '/../database/notifications.php';
     $before = (int) db_one('SELECT COUNT(*) AS n FROM notifications')['n'];
     eq(false, upgrade_notifications_schema(db()));
     eq($before, (int) db_one('SELECT COUNT(*) AS n FROM notifications')['n']);
 });
 
-test('notification storage failure cannot undo a saved booking or suppress its email', function () use ($bookingInput, $today) {
+// MySQL-only: database/*.php upgrade helpers use SHOW TABLES. Supabase gets its schema from database/supabase.sql.
+if (db()->getAttribute(PDO::ATTR_DRIVER_NAME) === 'mysql') test('notification storage failure cannot undo a saved booking or suppress its email', function () use ($bookingInput, $today) {
     require_once __DIR__ . '/../database/notifications.php';
     $oldLog = ini_get('error_log');
     $log = sys_get_temp_dir() . '/lagalag-notify-failure-' . getmypid() . '.log';

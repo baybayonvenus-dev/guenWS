@@ -43,7 +43,7 @@ test('code for another purpose rejected', function () {
 test('expired code', function () {
     $id = (int) find_guest_by_email('ana@example.com')['id'];
     $code = issue_code($id, 'reset');
-    db()->query("UPDATE guests SET otp_expires_at = NOW() - INTERVAL 1 MINUTE WHERE id = $id");
+    db_run('UPDATE guests SET otp_expires_at = ? WHERE id = ?', 'si', [date('Y-m-d H:i:s', time() - 60), $id]);
     eq('This code expired. Send a new one.', check_code($id, $code, 'reset'));
 });
 test('five wrong tries locks the code', function () {
@@ -58,7 +58,7 @@ test('resend wait', function () {
     $id = (int) find_guest_by_email('ana@example.com')['id'];
     issue_code($id, 'reset');
     eq(true, code_wait($id) > 55);
-    db()->query("UPDATE guests SET otp_sent_at = NOW() - INTERVAL 2 MINUTE WHERE id = $id");
+    db_run('UPDATE guests SET otp_sent_at = ? WHERE id = ?', 'si', [date('Y-m-d H:i:s', time() - 120), $id]);
     eq(0, code_wait($id));
 });
 

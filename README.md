@@ -116,7 +116,19 @@ The starter rooms and cottages (2 wooden rooms, 3 open cottages) are placeholder
 
 `database/saved/` holds guest names, emails and password hashes. It is in `.gitignore`, so it never goes to GitHub.
 
-The PHP code still connects to MySQL with `mysqli`. Before the site can use Supabase on Vercel, the code has to switch to PostgreSQL (PDO `pgsql`), and MySQL-only SQL has to change: `DATE_ADD`, `TIMESTAMPDIFF`, `DATE_FORMAT`, `REPLACE INTO`, `LIKE` searches (use `ILIKE`), and `insert_id` (use `RETURNING id`).
+The PHP code uses PDO and SQL that runs on both databases: with a `DATABASE_URL` environment variable it connects to Supabase PostgreSQL, without one to XAMPP's MySQL. The site connects as its own database role, `lagalag_app` (see the end of `database/supabase.sql`).
+
+## Deploying on Vercel
+
+Live site: https://lagalag-resort.vercel.app (Vercel project `lagalag-resort`, Tokyo region next to the Supabase database).
+
+- `vercel.json` runs every `/admin/*.php` and `/html/*.php` page through `api/index.php` (PHP runtime `vercel-php`), blocks the internal folders, and serves `/uploads/*` from the public Supabase Storage bucket `uploads`.
+- Sign-ins are kept in the `sessions` table (`includes/session.php`), because Vercel does not keep files between requests.
+- Environment variables (Vercel → Project → Settings → Environment Variables): `DATABASE_URL`, `SUPABASE_URL`, `SUPABASE_SECRET_KEY` (photo uploads), `MAIL_HOST`, `MAIL_PORT`, `MAIL_USERNAME`, `MAIL_PASSWORD`, `MAIL_FROM_NAME`, `LAGALAG_SITE_URL`.
+- Deploy: `vercel deploy --prod`.
+- The pages load `assets/site.css`, a prebuilt Tailwind file. After changing Tailwind classes, rebuild it: `npx tailwindcss@3 -c tailwind.config.js -o assets/site.css --minify`.
+
+Run the tests against PostgreSQL too (needs a throwaway PostgreSQL server, never the live database): set `DATABASE_URL` and run `bash tests/run.sh` with PHP's `pdo_pgsql` extension enabled.
 
 ## Booker accounts and email codes
 

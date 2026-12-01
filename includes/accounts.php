@@ -73,26 +73,26 @@ function save_unverified_guest(array $in): array
         return ['id' => (int) $existing['id'], 'error' => null];
     }
     db_run('INSERT INTO guests (name, email, phone, password_hash) VALUES (?, ?, ?, ?)', 'ssss', [$name, $email, $phone, $hash]);
-    return ['id' => db()->insert_id, 'error' => null];
+    return ['id' => (int) db()->lastInsertId(), 'error' => null];
 }
 
 /** Stores a fresh 6-digit code (hashed) and returns it so it can be emailed. */
 function issue_code(int $guestId, string $purpose): string
 {
     $code = (string) random_int(100000, 999999);
-    db_run('UPDATE guests SET otp_hash = ?, otp_purpose = ?, otp_expires_at = DATE_ADD(NOW(), INTERVAL ' . CODE_MINUTES . ' MINUTE),
-        otp_sent_at = NOW(), otp_attempts = 0 WHERE id = ?', 'ssi', [password_hash($code, PASSWORD_DEFAULT), $purpose, $guestId]);
+    db_run('UPDATE guests SET otp_hash = ?, otp_purpose = ?, otp_expires_at = ?, otp_sent_at = ?, otp_attempts = 0 WHERE id = ?', 'ssssi',
+        [password_hash($code, PASSWORD_DEFAULT), $purpose, date('Y-m-d H:i:s', time() + CODE_MINUTES * 60), date('Y-m-d H:i:s'), $guestId]);
     return $code;
 }
 
 /** '' when the code is right (and marks the email verified), otherwise the message to show. */
 function check_code(int $guestId, string $code, string $purpose): string
 {
-    $row = db_one('SELECT otp_hash, otp_purpose, otp_expires_at > NOW() AS fresh, otp_attempts FROM guests WHERE id = ?', 'i', [$guestId]);
+    $row = db_one('SELECT otp_hash, otp_purpose, otp_expires_at, otp_attempts FROM guests WHERE id = ?', 'i', [$guestId]);
     if ($row === null || $row['otp_hash'] === null || $row['otp_purpose'] !== $purpose) {
         return 'Send a new code first.';
     }
-    if ((int) $row['fresh'] !== 1) {
+    if ($row['otp_expires_at'] === null || strtotime($row['otp_expires_at']) <= time()) {
         return 'This code expired. Send a new one.';
     }
     if ((int) $row['otp_attempts'] >= CODE_MAX_TRIES) {
@@ -103,41 +103,41 @@ function check_code(int $guestId, string $code, string $purpose): string
         return 'Wrong code. Check your email and try again.';
     }
     db_run('UPDATE guests SET otp_hash = NULL, otp_purpose = NULL, otp_expires_at = NULL, otp_attempts = 0,
-        email_verified_at = COALESCE(email_verified_at, NOW()) WHERE id = ?', 'i', [$guestId]);
+        email_verified_at = COALESCE(email_verified_at, ?) WHERE id = ?', 'si', [date('Y-m-d H:i:s'), $guestId]);
     return '';
 }
 
 /** Seconds until another code may be sent. */
 function code_wait(int $guestId): int
 {
-    $row = db_one('SELECT TIMESTAMPDIFF(SECOND, otp_sent_at, NOW()) AS ago FROM guests WHERE id = ? AND otp_sent_at IS NOT NULL', 'i', [$guestId]);
-    return $row === null ? 0 : max(0, CODE_RESEND_SECONDS - (int) $row['ago']);
+    $row = db_one('SELECT otp_sent_at FROM guests WHERE id = ? AND otp_sent_at IS NOT NULL', 'i', [$guestId]);
+    return $row === null ? 0 : max(0, CODE_RESEND_SECONDS - (time() - strtotime($row['otp_sent_at'])));
 }
 
 /** @return array{guest?: array, unverified?: array, error?: string} */
 function guest_login(string $email, string $password): array
 {
     $db = db();
-    $db->begin_transaction();
+    $db->beginTransaction();
     try {
         $wrong = ['error' => 'Wrong email or password.'];
-        $guest = db_one('SELECT *, locked_until > NOW() AS locked, TIMESTAMPDIFF(SECOND, NOW(), locked_until) AS lock_left
-            FROM guests WHERE email = ? FOR UPDATE', 's', [strtolower(trim($email))]);
+        $guest = db_one('SELECT * FROM guests WHERE email = ? FOR UPDATE', 's', [strtolower(trim($email))]);
+        $lockLeft = $guest !== null && $guest['locked_until'] !== null ? strtotime($guest['locked_until']) - time() : 0;
         if ($guest === null) {
             password_verify($password, '$2y$10$llMY2MT5o0YLW7VCo/3oJ.bLjwHQ6eEr/LsuvMvnShPyJAJ/qz27q'); // dummy hash: same timing
             $result = $wrong;
-        } elseif ((int) $guest['locked'] === 1) {
-            $result = ['error' => 'Too many attempts. Try again in ' . max(1, (int) ceil((int) $guest['lock_left'] / 60)) . ' minutes.'];
+        } elseif ($lockLeft > 0) {
+            $result = ['error' => 'Too many attempts. Try again in ' . max(1, (int) ceil($lockLeft / 60)) . ' minutes.'];
         } elseif (!password_verify($password, $guest['password_hash'])) {
             if ((int) $guest['failed_attempts'] + 1 >= GUEST_MAX_LOGIN_FAILS) {
-                db_run('UPDATE guests SET failed_attempts = 0, locked_until = DATE_ADD(NOW(), INTERVAL ' . GUEST_LOCK_MINUTES . ' MINUTE) WHERE id = ?', 'i', [(int) $guest['id']]);
+                db_run('UPDATE guests SET failed_attempts = 0, locked_until = ? WHERE id = ?', 'si',
+                    [date('Y-m-d H:i:s', time() + GUEST_LOCK_MINUTES * 60), (int) $guest['id']]);
             } else {
                 db_run('UPDATE guests SET failed_attempts = failed_attempts + 1 WHERE id = ?', 'i', [(int) $guest['id']]);
             }
             $result = $wrong;
         } else {
             db_run('UPDATE guests SET failed_attempts = 0, locked_until = NULL WHERE id = ?', 'i', [(int) $guest['id']]);
-            unset($guest['locked'], $guest['lock_left']);
             // The email code is needed once, to prove the address. After that: password only.
             $result = $guest['email_verified_at'] !== null ? ['guest' => $guest] : ['unverified' => $guest];
         }

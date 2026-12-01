@@ -149,7 +149,9 @@ try {
     // ------------------------------------------------------------------
     test('parent and disposable server are isolated to lagalag_test and temp outbox', function () use ($server, $sandbox, $anonClient) {
         eq('lagalag_test', LAGALAG_DB);
-        eq('lagalag_test', db_one('SELECT DATABASE() AS db')['db']);
+        if (db()->getAttribute(PDO::ATTR_DRIVER_NAME) === 'mysql') { // a PostgreSQL test run uses its own throwaway server
+            eq('lagalag_test', db_one('SELECT DATABASE() AS db')['db']);
+        }
         eq(false, mail_is_configured());
         eq(wf_norm_path($sandbox['outbox']), wf_norm_path(mail_outbox_path()));
         eq(1, preg_match('#^http://127\.0\.0\.1:\d+$#', $server['base_url']));
@@ -236,7 +238,7 @@ try {
         eq(true, strpos($wrongPass['body'], 'Wrong username or password.') !== false);
         eq(302, wf_http_get($adminClient, '/admin/dashboard.php')['status']);
 
-        // Valid admin login succeeds and persists session inside dedicated temp dir.
+        // Valid admin login succeeds and persists the session in the test database's sessions table.
         $okLogin = wf_http_post($adminClient, '/admin/login.php', [
             'csrf' => $csrf,
             'username' => $adminUser,
@@ -250,8 +252,7 @@ try {
         wf_assert_clean_response($dash, 'GET admin dashboard');
         eq(200, $dash['status']);
         eq(true, strpos($dash['body'], $adminDisplay) !== false);
-        $sessFiles = glob($sandbox['session_dir'] . DIRECTORY_SEPARATOR . 'sess_*') ?: [];
-        eq(true, count($sessFiles) >= 1);
+        eq(true, (int) db_one('SELECT COUNT(*) AS n FROM sessions')['n'] >= 1);
 
         // GET logout does nothing.
         $getLogout = wf_http_get($adminClient, '/admin/logout.php');

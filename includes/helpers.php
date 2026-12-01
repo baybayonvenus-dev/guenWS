@@ -11,8 +11,11 @@ function start_session(): void
     if (session_status() === PHP_SESSION_ACTIVE) {
         return;
     }
+    require_once __DIR__ . '/session.php';
     session_name('LAGALAGSESS');
     session_set_cookie_params(['httponly' => true, 'samesite' => 'Lax', 'path' => '/']);
+    ini_set('session.lazy_write', '0'); // save on every request, so updated_at keeps active sessions from being garbage-collected
+    session_set_save_handler(new DbSessionHandler(), true);
     session_start();
 }
 

@@ -2,7 +2,8 @@
 declare(strict_types=1);
 
 // Email through PHPMailer 6 + Gmail SMTP (same setup as the lharaws project).
-// Until config/mail.php has a Gmail address and App Password, emails go to storage/mail-outbox.log instead (demo mode).
+// Settings come from environment variables MAIL_USERNAME, MAIL_PASSWORD, MAIL_HOST, MAIL_PORT, MAIL_FROM_NAME (Vercel),
+// or else from config/mail.php (XAMPP). Without either, emails go to storage/mail-outbox.log instead (demo mode).
 require_once __DIR__ . '/email_templates.php';
 
 function mail_config(): array
@@ -10,7 +11,15 @@ function mail_config(): array
     static $config = null;
     if ($config === null) {
         $file = __DIR__ . '/../config/mail.php';
-        $config = is_file($file) ? (array) require $file : [];
+        $config = getenv('MAIL_USERNAME')
+            ? [
+                'host' => getenv('MAIL_HOST') ?: 'smtp.gmail.com',
+                'port' => (int) (getenv('MAIL_PORT') ?: 587),
+                'username' => (string) getenv('MAIL_USERNAME'),
+                'password' => (string) getenv('MAIL_PASSWORD'),
+                'from_name' => getenv('MAIL_FROM_NAME') ?: 'Lagalag Mountain Resort',
+            ]
+            : (is_file($file) ? (array) require $file : []);
     }
     return $config;
 }

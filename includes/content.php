@@ -34,7 +34,7 @@ function save_message(array $in): void
     $phone = trim((string) ($in['phone'] ?? ''));
     db_run('INSERT INTO messages (name, email, phone, message) VALUES (?, ?, ?, ?)', 'ssss',
         [trim((string) $in['name']), trim((string) $in['email']), $phone === '' ? null : $phone, trim((string) $in['message'])]);
-    notify_contact_event((int) db()->insert_id);
+    notify_contact_event((int) db()->lastInsertId());
 }
 
 function list_messages(): array
@@ -77,7 +77,7 @@ function add_gallery_photo(string $path, string $caption, string $category, stri
     $sort = (int) db_one('SELECT COALESCE(MAX(sort_order), 0) + 1 AS n FROM gallery_photos')['n'];
     db_run('INSERT INTO gallery_photos (file_path, caption, subtitle, category, sort_order) VALUES (?, ?, ?, ?, ?)', 'ssssi',
         [$path, $caption, $subtitle === '' ? null : $subtitle, $category, $sort]);
-    return db()->insert_id;
+    return (int) db()->lastInsertId();
 }
 
 /** Deletes the row and returns its file_path so the caller can remove an uploaded file. */

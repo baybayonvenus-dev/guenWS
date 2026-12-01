@@ -1,12 +1,14 @@
-includes/
-admin/
-database/
-tests/
-docs/
-uploads/
+# Never uploaded to Vercel: private settings (mail and database come from Vercel environment variables),
+# guest data copies, and local-only tools. Uploaded photos live in Supabase Storage.
+.env
 .superpowers/
+config/
+database/
+docs/
+tests/
+storage/
+uploads/
 router.php
 start.bat
 stop.bat
-config/
-storage/
+README.md

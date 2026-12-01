@@ -17,7 +17,7 @@ function create_admin(string $username, string $password, string $displayName): 
     }
     db_run('INSERT INTO admins (username, password_hash, display_name) VALUES (?, ?, ?)', 'sss',
         [$username, password_hash($password, PASSWORD_DEFAULT), $displayName]);
-    return db()->insert_id;
+    return (int) db()->lastInsertId();
 }
 
 /**
@@ -28,7 +28,7 @@ function create_admin(string $username, string $password, string $displayName): 
 function check_admin_login(string $username, string $password, string $now): array
 {
     $db = db();
-    $db->begin_transaction();
+    $db->beginTransaction();
     try {
         $result = admin_login_attempt($username, $password, strtotime($now));
         $db->commit();

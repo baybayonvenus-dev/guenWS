@@ -160,15 +160,15 @@ function mark_notification_read(string $role, int $recipientId, int $notificatio
     if ($owned['read_at'] === null) {
         if ($role === 'admin') {
             db_run(
-                'UPDATE notifications SET read_at = COALESCE(read_at, NOW()) WHERE id = ? AND admin_id = ?',
-                'ii',
-                [$notificationId, $recipientId]
+                'UPDATE notifications SET read_at = COALESCE(read_at, ?) WHERE id = ? AND admin_id = ?',
+                'sii',
+                [date('Y-m-d H:i:s'), $notificationId, $recipientId]
             );
         } else {
             db_run(
-                'UPDATE notifications SET read_at = COALESCE(read_at, NOW()) WHERE id = ? AND guest_id = ?',
-                'ii',
-                [$notificationId, $recipientId]
+                'UPDATE notifications SET read_at = COALESCE(read_at, ?) WHERE id = ? AND guest_id = ?',
+                'sii',
+                [date('Y-m-d H:i:s'), $notificationId, $recipientId]
             );
         }
     }
@@ -182,9 +182,9 @@ function mark_all_notifications_read(string $role, int $recipientId): void
         return;
     }
     if ($role === 'admin') {
-        db_run('UPDATE notifications SET read_at = NOW() WHERE admin_id = ? AND read_at IS NULL', 'i', [$recipientId]);
+        db_run('UPDATE notifications SET read_at = ? WHERE admin_id = ? AND read_at IS NULL', 'si', [date('Y-m-d H:i:s'), $recipientId]);
     } elseif ($role === 'guest') {
-        db_run('UPDATE notifications SET read_at = NOW() WHERE guest_id = ? AND read_at IS NULL', 'i', [$recipientId]);
+        db_run('UPDATE notifications SET read_at = ? WHERE guest_id = ? AND read_at IS NULL', 'si', [date('Y-m-d H:i:s'), $recipientId]);
     }
 }
 
@@ -264,9 +264,9 @@ function add_notification(string $role, int $recipientId, string $eventKey, arra
                 [$recipientId, $eventKey, $kind, $title, $body, $targetPath]
             );
         }
-        return (int) db()->insert_id;
-    } catch (mysqli_sql_exception $e) {
-        if ((int) $e->getCode() !== 1062) {
+        return (int) db()->lastInsertId();
+    } catch (PDOException $e) {
+        if (!db_is_duplicate($e)) {
             throw $e;
         }
         $existing = $role === 'admin'

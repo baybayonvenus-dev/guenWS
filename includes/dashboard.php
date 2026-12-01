@@ -10,7 +10,7 @@ function month_revenue(string $today): float
 {
     $first = substr($today, 0, 7) . '-01';
     $row = db_one("SELECT COALESCE(SUM(total), 0) AS total FROM reservations
-        WHERE status = 'confirmed' AND start_date >= ? AND start_date < DATE_ADD(?, INTERVAL 1 MONTH)", 'ss', [$first, $first]);
+        WHERE status = 'confirmed' AND start_date >= ? AND start_date < ?", 'ss', [$first, date('Y-m-d', strtotime($first . ' +1 month'))]);
     return round((float) $row['total'], 2);
 }
 

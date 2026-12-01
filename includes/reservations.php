@@ -65,7 +65,7 @@ function create_reservation(array $in, string $today): array
         'siisssssiisddd',
         [$token, $unitId, $guestId, $name, $email, $phone, $start, $end, $adults, $kids, $notes,
             $quote['unit_total'], $quote['entrance_total'], $quote['total']]);
-    notify_reservation_status((int) db()->insert_id);
+    notify_reservation_status((int) db()->lastInsertId());
     return ['errors' => [], 'token' => $token];
 }
 
@@ -105,7 +105,7 @@ function find_reservation(int $id): ?array
 function approve_reservation(int $id, string $note): ?string
 {
     $db = db();
-    $db->begin_transaction();
+    $db->beginTransaction();
     try {
         $row = db_one('SELECT id, unit_id, start_date, end_date, status FROM reservations WHERE id = ? FOR UPDATE', 'i', [$id]);
         if ($row === null) {
@@ -124,7 +124,7 @@ function approve_reservation(int $id, string $note): ?string
             return 'Conflicts with confirmed ' . reference_code((int) $conflict['id']) . '. Decline this request.';
         }
         $note = trim($note) === '' ? null : trim($note);
-        db_run("UPDATE reservations SET status = 'confirmed', decided_at = NOW(), admin_note = ? WHERE id = ?", 'si', [$note, $id]);
+        db_run("UPDATE reservations SET status = 'confirmed', decided_at = ?, admin_note = ? WHERE id = ?", 'ssi', [date('Y-m-d H:i:s'), $note, $id]);
         $db->commit();
     } catch (Throwable $e) {
         $db->rollback();
@@ -137,9 +137,9 @@ function approve_reservation(int $id, string $note): ?string
 function decline_reservation(int $id, string $note): ?string
 {
     $note = trim($note) === '' ? null : trim($note);
-    $stmt = db_run("UPDATE reservations SET status = 'declined', decided_at = NOW(), admin_note = ?
-        WHERE id = ? AND status = 'pending'", 'si', [$note, $id]);
-    if ($stmt->affected_rows === 1) {
+    $stmt = db_run("UPDATE reservations SET status = 'declined', decided_at = ?, admin_note = ?
+        WHERE id = ? AND status = 'pending'", 'ssi', [date('Y-m-d H:i:s'), $note, $id]);
+    if ($stmt->rowCount() === 1) {
         notify_reservation_status($id);
         return null;
     }
@@ -164,7 +164,7 @@ function search_reservations(array $f, int $page): array
             $types .= 'i';
             $params[] = (int) $m[1];
         } else {
-            $where[] = '(r.guest_name LIKE ? OR r.email LIKE ?)';
+            $where[] = '(LOWER(r.guest_name) LIKE LOWER(?) OR LOWER(r.email) LIKE LOWER(?))'; // case-insensitive on MySQL and PostgreSQL
             $like = '%' . addcslashes($q, '%_\\') . '%';
             $types .= 'ss';
             array_push($params, $like, $like);

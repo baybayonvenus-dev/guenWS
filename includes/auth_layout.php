@@ -21,11 +21,18 @@ function auth_page_start(string $title, string $back = 'book.php'): void
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title><?= h($title) ?> - Lagalag Mountain Resort</title>
   <link rel="icon" type="image/svg+xml" href="../images/logo-mark.svg">
-  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="../assets/site.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600;700&family=Montserrat:ital,wght@1,800&display=swap" rel="stylesheet">
+  <script src="../assets/vendor/sweetalert2.all.min.js" defer></script>
+  <script src="../assets/ui.js" defer></script>
   <style>
     body { font-family: 'Inter', sans-serif; }
+    .lg-swal-toast { font-family: 'Inter', sans-serif !important; border-radius: 16px !important; box-shadow: 0 18px 40px -12px rgba(6, 78, 59, .35) !important; }
+    .lg-swal-toast .swal2-title { font-size: 14px !important; font-weight: 600 !important; color: #064e3b !important; }
+    .lg-swal-toast .swal2-timer-progress-bar { background: #10b981 !important; }
+    .lg-swal-dialog { font-family: 'Inter', sans-serif !important; border-radius: 24px !important; }
+    .lg-swal-dialog .swal2-confirm, .lg-swal-dialog .swal2-cancel { border-radius: 9999px !important; padding: 10px 22px !important; font-weight: 700 !important; }
     .serif { font-family: 'Playfair Display', serif; }
     .logo-word { font-family: 'Montserrat', 'Inter', sans-serif; font-style: italic; font-weight: 800; letter-spacing: -0.01em; }
     .auth-photo { animation: slowZoom 24s ease-in-out infinite alternate; }
@@ -66,7 +73,7 @@ function auth_page_start(string $title, string $back = 'book.php'): void
       </a>
       <div class="auth-card w-full max-w-md">
         <?php if ($flash !== null): $ok = $flash['type'] === 'success'; ?>
-        <div role="<?= $ok ? 'status' : 'alert' ?>" class="mb-5 flex items-start gap-3 rounded-2xl px-4 py-3 text-sm border <?= $ok ? 'bg-emerald-50 border-emerald-200 text-emerald-900' : 'bg-red-50 border-red-200 text-red-800' ?>">
+        <div data-flash="<?= $ok ? 'success' : 'error' ?>" data-msg="<?= h($flash['msg']) ?>" role="<?= $ok ? 'status' : 'alert' ?>" class="mb-5 flex items-start gap-3 rounded-2xl px-4 py-3 text-sm border <?= $ok ? 'bg-emerald-50 border-emerald-200 text-emerald-900' : 'bg-red-50 border-red-200 text-red-800' ?>">
           <i class="fas <?= $ok ? 'fa-circle-check' : 'fa-circle-exclamation' ?> mt-0.5" aria-hidden="true"></i><span><?= h($flash['msg']) ?></span>
         </div>
         <?php endif; ?>

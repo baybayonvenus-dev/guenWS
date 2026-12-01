@@ -13,7 +13,8 @@ function monthly_counts(string $today): array
     $current = new DateTimeImmutable(substr($today, 0, 7) . '-01');
     $first = $current->modify('-5 months');
     $last = $current->modify('+6 months');
-    $rows = db_all("SELECT DATE_FORMAT(start_date, '%Y-%m') AS month, status, COUNT(*) AS n FROM reservations
+    // SUBSTR of the date as text gives YYYY-MM on both MySQL and PostgreSQL.
+    $rows = db_all("SELECT SUBSTR(CAST(start_date AS CHAR(10)), 1, 7) AS month, status, COUNT(*) AS n FROM reservations
         WHERE start_date >= ? AND start_date < ? GROUP BY month, status", 'ss',
         [$first->format('Y-m-d'), $last->modify('+1 month')->format('Y-m-d')]);
     $months = [];

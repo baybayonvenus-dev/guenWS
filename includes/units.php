@@ -6,20 +6,17 @@ require_once __DIR__ . '/uploads.php';
 
 function active_units(): array
 {
-    return db()->query('SELECT * FROM units WHERE is_active = 1 ORDER BY sort_order, id')->fetch_all(MYSQLI_ASSOC);
+    return db_all('SELECT * FROM units WHERE is_active = 1 ORDER BY sort_order, id');
 }
 
 function all_units(): array
 {
-    return db()->query('SELECT * FROM units ORDER BY sort_order, id')->fetch_all(MYSQLI_ASSOC);
+    return db_all('SELECT * FROM units ORDER BY sort_order, id');
 }
 
 function find_unit(int $id): ?array
 {
-    $stmt = db()->prepare('SELECT * FROM units WHERE id = ?');
-    $stmt->bind_param('i', $id);
-    $stmt->execute();
-    return $stmt->get_result()->fetch_assoc();
+    return db_one('SELECT * FROM units WHERE id = ?', 'i', [$id]);
 }
 
 /** @return array<string,string> */
@@ -62,17 +59,15 @@ function save_unit(array $f, ?int $id): int
     $active = empty($f['is_active']) ? 0 : 1;
 
     if ($id === null) {
-        $sort = (int) db()->query('SELECT COALESCE(MAX(sort_order), 0) + 1 FROM units')->fetch_row()[0];
-        $stmt = db()->prepare('INSERT INTO units (name, type, rate, rate_basis, capacity, description, amenities, photo, is_active, sort_order)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)');
-        $stmt->bind_param('ssdsisssii', $name, $type, $rate, $basis, $capacity, $description, $amenities, $photo, $active, $sort);
-        $stmt->execute();
-        return db()->insert_id;
+        $sort = (int) db_one('SELECT COALESCE(MAX(sort_order), 0) + 1 AS n FROM units')['n'];
+        db_run('INSERT INTO units (name, type, rate, rate_basis, capacity, description, amenities, photo, is_active, sort_order)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)', 'ssdsisssii',
+            [$name, $type, $rate, $basis, $capacity, $description, $amenities, $photo, $active, $sort]);
+        return (int) db()->lastInsertId();
     }
-    $stmt = db()->prepare('UPDATE units SET name = ?, type = ?, rate = ?, rate_basis = ?, capacity = ?, description = ?,
-        amenities = ?, photo = ?, is_active = ? WHERE id = ?');
-    $stmt->bind_param('ssdsisssii', $name, $type, $rate, $basis, $capacity, $description, $amenities, $photo, $active, $id);
-    $stmt->execute();
+    db_run('UPDATE units SET name = ?, type = ?, rate = ?, rate_basis = ?, capacity = ?, description = ?,
+        amenities = ?, photo = ?, is_active = ? WHERE id = ?', 'ssdsisssii',
+        [$name, $type, $rate, $basis, $capacity, $description, $amenities, $photo, $active, $id]);
     return $id;
 }
 
@@ -89,7 +84,7 @@ function delete_unit(int $id): ?string
     $linkedMessage = 'This accommodation has booking history and cannot be deleted. You can hide it instead by editing it and unchecking "Show to guests and accept bookings".';
 
     $db = db();
-    $db->begin_transaction();
+    $db->beginTransaction();
     $photo = null;
     try {
         $unit = db_one('SELECT id, photo FROM units WHERE id = ? FOR UPDATE', 'i', [$id]);
@@ -104,15 +99,16 @@ function delete_unit(int $id): ?string
             'ii',
             [$id, $id]
         );
-        if ($stmt->affected_rows !== 1) {
+        if ($stmt->rowCount() !== 1) {
             $db->rollback();
             return $linkedMessage;
         }
 
         $db->commit();
-    } catch (mysqli_sql_exception $e) {
+    } catch (PDOException $e) {
         $db->rollback();
-        if (in_array((int) $e->getCode(), [1217, 1451], true)) {
+        // Foreign key still in use: MySQL errors 1217/1451, PostgreSQL SQLSTATE 23503.
+        if (in_array($e->errorInfo[1] ?? null, [1217, 1451], true) || $e->getCode() === '23503') {
             return $linkedMessage;
         }
         throw $e;
@@ -128,17 +124,18 @@ function delete_unit(int $id): ?string
 /** @return array{entrance_adult:float, entrance_kid:float} */
 function entrance_fees(): array
 {
-    $rows = db()->query("SELECT name, value FROM settings WHERE name IN ('entrance_adult', 'entrance_kid')")->fetch_all(MYSQLI_ASSOC);
+    $rows = db_all("SELECT name, value FROM settings WHERE name IN ('entrance_adult', 'entrance_kid')");
     $map = array_column($rows, 'value', 'name');
     return ['entrance_adult' => (float) ($map['entrance_adult'] ?? 0), 'entrance_kid' => (float) ($map['entrance_kid'] ?? 0)];
 }
 
 function save_entrance_fees(float $adult, float $kid): void
 {
-    $stmt = db()->prepare('REPLACE INTO settings (name, value) VALUES (?, ?)');
     foreach (['entrance_adult' => $adult, 'entrance_kid' => $kid] as $name => $value) {
         $text = (string) round($value, 2);
-        $stmt->bind_param('ss', $name, $text);
-        $stmt->execute();
+        // Update, or insert when the row is missing (MySQL REPLACE and PostgreSQL upserts differ, so neither is used).
+        if (db_run('UPDATE settings SET value = ? WHERE name = ?', 'ss', [$text, $name])->rowCount() === 0) {
+            db_run('INSERT INTO settings (name, value) VALUES (?, ?)', 'ss', [$name, $text]);
+        }
     }
 }

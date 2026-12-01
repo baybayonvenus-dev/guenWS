@@ -134,7 +134,8 @@ test('deleting an inquiry also removes its own reply history', function () use (
     eq([], list_message_replies($messageId));
 });
 
-test('reply schema upgrade is additive and idempotent on an existing database', function () {
+// MySQL-only: database/*.php upgrade helpers use SHOW TABLES. Supabase gets its schema from database/supabase.sql.
+if (db()->getAttribute(PDO::ATTR_DRIVER_NAME) === 'mysql') test('reply schema upgrade is additive and idempotent on an existing database', function () {
     require_once __DIR__ . '/../database/message-replies.php';
     $before = count(list_messages());
     db()->query('DROP TABLE message_replies');

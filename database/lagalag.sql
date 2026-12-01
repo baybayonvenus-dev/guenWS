@@ -134,6 +134,14 @@ CREATE TABLE gallery_photos (
   created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+-- PHP sessions (includes/session.php), so sign-ins also last on Vercel where local files do not.
+CREATE TABLE sessions (
+  id VARCHAR(128) PRIMARY KEY,
+  data TEXT NOT NULL,
+  updated_at INT UNSIGNED NOT NULL,
+  INDEX idx_sessions_updated_at (updated_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
 -- Placeholder units: the admin edits the real list in Admin > Accommodations.
 INSERT INTO units (name, type, rate, rate_basis, capacity, description, amenities, photo, sort_order) VALUES
 ('Wooden Room 1', 'room', 500.00, 'night', 4,

@@ -6,26 +6,27 @@ declare(strict_types=1);
 if (PHP_SAPI !== 'cli') {
     exit('Run this from the command line.');
 }
-mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
-$db = new mysqli('localhost', 'root', '', 'lagalag');
-$db->set_charset('utf8mb4');
-
+putenv('DATABASE_URL'); // always the local XAMPP MySQL; Supabase is set up from database/supabase.sql
+require_once __DIR__ . '/../includes/db.php';
 require_once __DIR__ . '/message-replies.php';
 require_once __DIR__ . '/notifications.php';
+$db = db();
 
-$hasTable = static fn(string $t): bool => $db->query("SHOW TABLES LIKE '" . $db->real_escape_string($t) . "'")->num_rows > 0;
-$hasColumn = static fn(string $t, string $c): bool => $db->query("SHOW COLUMNS FROM `$t` LIKE '" . $db->real_escape_string($c) . "'")->num_rows > 0;
+$hasTable = static fn(string $t): bool => $db->query('SHOW TABLES LIKE ' . $db->quote($t))->fetch() !== false;
+$hasColumn = static fn(string $t, string $c): bool => $db->query("SHOW COLUMNS FROM `$t` LIKE " . $db->quote($c))->fetch() !== false;
 
 $changes = 0;
-if (!$hasTable('guests')) {
-    // Same definition as database/lagalag.sql.
-    $sql = (string) file_get_contents(__DIR__ . '/lagalag.sql');
-    preg_match('/CREATE TABLE guests \(.*?\) ENGINE=InnoDB[^;]*;/s', $sql, $m);
-    $db->query($m[0]);
-    $changes++;
+$sql = (string) file_get_contents(__DIR__ . '/lagalag.sql');
+foreach (['guests', 'sessions'] as $table) {
+    if (!$hasTable($table)) {
+        // Same definition as database/lagalag.sql.
+        preg_match("/CREATE TABLE $table \\(.*?\\) ENGINE=InnoDB[^;]*;/s", $sql, $m);
+        $db->exec($m[0]);
+        $changes++;
+    }
 }
 if (!$hasColumn('reservations', 'guest_id')) {
-    $db->query('ALTER TABLE reservations ADD COLUMN guest_id INT UNSIGNED NULL AFTER unit_id,
+    $db->exec('ALTER TABLE reservations ADD COLUMN guest_id INT UNSIGNED NULL AFTER unit_id,
         ADD CONSTRAINT fk_reservations_guest FOREIGN KEY (guest_id) REFERENCES guests(id) ON DELETE SET NULL');
     $changes++;
 }

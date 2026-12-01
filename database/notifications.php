@@ -5,10 +5,9 @@ declare(strict_types=1);
  * Adds the notifications table if missing, reusing the exact definition from database/lagalag.sql.
  * Returns true only when the table is created.
  */
-function upgrade_notifications_schema(mysqli $db): bool
+function upgrade_notifications_schema(PDO $db): bool
 {
-    $exists = $db->query("SHOW TABLES LIKE 'notifications'");
-    if ($exists !== false && $exists->num_rows > 0) {
+    if ($db->query("SHOW TABLES LIKE 'notifications'")->fetch() !== false) {
         return false;
     }
 
@@ -19,13 +18,13 @@ function upgrade_notifications_schema(mysqli $db): bool
 
     $createSql = $matches[0];
     try {
-        $db->query($createSql);
-    } catch (mysqli_sql_exception $e) {
+        $db->exec($createSql);
+    } catch (PDOException $e) {
         // MySQL 8.0+ disallows CHECK constraints referencing columns used in ON DELETE CASCADE FKs (error 3823).
-        if ((int) $e->getCode() === 3823) {
+        if (($e->errorInfo[1] ?? null) === 3823) {
             $fallbackSql = preg_replace('/\s*\/\*M!100201\s*,.*?CONSTRAINT chk_notifications_recipient CHECK.*?\*\//s', '', $createSql);
             if (is_string($fallbackSql) && $fallbackSql !== $createSql) {
-                $db->query($fallbackSql);
+                $db->exec($fallbackSql);
                 return true;
             }
         }

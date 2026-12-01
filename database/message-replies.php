@@ -5,10 +5,9 @@ declare(strict_types=1);
  * Adds the message_replies table if missing, reusing the exact definition from database/lagalag.sql.
  * Returns true only when the table is created.
  */
-function upgrade_message_replies_schema(mysqli $db): bool
+function upgrade_message_replies_schema(PDO $db): bool
 {
-    $exists = $db->query("SHOW TABLES LIKE 'message_replies'");
-    if ($exists !== false && $exists->num_rows > 0) {
+    if ($db->query("SHOW TABLES LIKE 'message_replies'")->fetch() !== false) {
         return false;
     }
 
@@ -17,6 +16,6 @@ function upgrade_message_replies_schema(mysqli $db): bool
         throw new RuntimeException('Could not locate message_replies schema definition in database/lagalag.sql.');
     }
 
-    $db->query($matches[0]);
+    $db->exec($matches[0]);
     return true;
 }

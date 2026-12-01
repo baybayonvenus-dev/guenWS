@@ -171,9 +171,9 @@ function send_message_reply(int $messageId, int $adminId, array $in): array
             'iisssss',
             [$messageId, $adminId, $adminName, $recipientEmail, $subject, $body, $token]
         );
-        $replyId = (int) db()->insert_id;
-    } catch (mysqli_sql_exception $e) {
-        if ((int) $e->getCode() === 1062) {
+        $replyId = (int) db()->lastInsertId();
+    } catch (PDOException $e) {
+        if (db_is_duplicate($e)) {
             $existing = db_one('SELECT * FROM message_replies WHERE request_token = ?', 's', [$token]);
             if ($existing !== null) {
                 return message_reply_replay_result($existing, $messageId, $adminId, $subject, $body);
@@ -203,9 +203,9 @@ function send_message_reply(int $messageId, int $adminId, array $in): array
         try {
             if ($configured) {
                 db_run(
-                    "UPDATE message_replies SET status = 'sent', sent_at = NOW() WHERE id = ?",
-                    'i',
-                    [$replyId]
+                    "UPDATE message_replies SET status = 'sent', sent_at = ? WHERE id = ?",
+                    'si',
+                    [date('Y-m-d H:i:s'), $replyId]
                 );
             } else {
                 db_run(

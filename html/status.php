@@ -76,10 +76,10 @@ public_header('Booking Status', 'book', $print);
         <?php endforeach; ?>
       </ol>
 
-      <article class="voucher bg-white rounded-3xl border border-emerald-900/10 shadow-lg overflow-hidden">
+      <article class="voucher bg-white rounded-3xl border border-emerald-900/10 shadow-lg overflow-hidden" data-filename="Lagalag-<?= h(reference_code((int) $booking['id'])) ?>.pdf">
         <header class="bg-emerald-900 text-white px-5 sm:px-8 py-6 flex flex-wrap items-center justify-between gap-5">
           <div class="flex items-center gap-3">
-            <img src="../images/logo-mark.svg" alt="" width="48" height="48" class="w-12 h-12 rounded-xl bg-white p-1">
+            <img src="../images/logo-mark.png" alt="" width="48" height="48" class="w-12 h-12 rounded-xl bg-white p-1">
             <span class="leading-none"><span class="logo-word block text-xl tracking-tight">LAGALAG</span><span class="block text-[10px] uppercase tracking-[0.3em] text-emerald-200 mt-1">Mountain Resort</span></span>
           </div>
           <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-bold <?= $pill ?>"><i class="fas <?= $icon ?>" aria-hidden="true"></i><?= $label ?></span>
@@ -144,7 +144,7 @@ public_header('Booking Status', 'book', $print);
 
         <footer class="no-print bg-[#f3f5eb] border-t border-emerald-900/10 p-5 sm:p-6 grid grid-cols-1 sm:grid-cols-3 gap-3">
           <button type="button" id="save-pdf" class="min-h-[52px] px-5 inline-flex items-center justify-center gap-2 bg-emerald-700 text-white text-sm font-bold rounded-xl hover:bg-emerald-800 transition-colors">
-            <i class="fas fa-file-arrow-down" aria-hidden="true"></i><span>Save as PDF</span>
+            <i class="fas fa-file-arrow-down" aria-hidden="true"></i><span>Download PDF</span>
           </button>
           <button type="button" id="copy-link" class="min-h-[52px] px-5 inline-flex items-center justify-center gap-2 bg-white border-2 border-emerald-900/15 text-emerald-800 text-sm font-bold rounded-xl hover:bg-emerald-50 transition-colors">
             <i class="fas fa-link" aria-hidden="true"></i><span>Copy link</span>
@@ -155,7 +155,54 @@ public_header('Booking Status', 'book', $print);
         </footer>
       </article>
       <script>
-        document.getElementById('save-pdf').addEventListener('click', () => window.print()); // the browser's "Save as PDF" destination
+        // Download PDF: draws the voucher to an image (html2canvas) and saves it as an A4 PDF file (jsPDF).
+        // Both libraries are self-hosted in assets/vendor and load only on the first click.
+        const loadScript = src => new Promise((resolve, reject) => {
+          const s = document.createElement('script');
+          s.src = src; s.onload = resolve; s.onerror = reject;
+          document.head.appendChild(s);
+        });
+        document.getElementById('save-pdf').addEventListener('click', async e => {
+          const btn = e.currentTarget, label = btn.querySelector('span'), text = label.textContent;
+          btn.disabled = true; label.textContent = 'Preparing PDF…';
+          try {
+            if (!window.html2canvas) await loadScript('../assets/vendor/html2canvas.min.js');
+            if (!window.jspdf) await loadScript('../assets/vendor/jspdf.umd.min.js');
+            const voucher = document.querySelector('.voucher');
+            const canvas = await html2canvas(voucher, {
+              scale: 2, useCORS: true, backgroundColor: '#ffffff',
+              windowWidth: 1200, // lay the copy out like a desktop screen, even on a phone
+              ignoreElements: el => el.classList && el.classList.contains('no-print'),
+              onclone: doc => {
+                const copy = doc.querySelector('.voucher');
+                copy.style.width = '720px';
+                copy.style.boxShadow = 'none';
+                // Plain dashed line in the PDF: html2canvas misplaces the ticket notch pseudo-elements.
+                doc.querySelectorAll('.voucher-cut').forEach(cut => { cut.className = ''; cut.style.cssText = 'margin: 0 32px; border-top: 2px dashed rgba(6, 78, 59, .18);'; });
+                // html2canvas spaces tight or tabular digits oddly ("₱61 0.00"), and ignores object-fit.
+                doc.querySelectorAll('.voucher .tracking-tight, .voucher .tabular-nums').forEach(el => { el.style.letterSpacing = 'normal'; el.style.fontVariantNumeric = 'normal'; });
+                doc.querySelectorAll('.voucher img.object-cover').forEach(img => {
+                  const div = doc.createElement('div');
+                  div.className = img.className;
+                  div.style.background = 'url("' + img.currentSrc + '") center / cover no-repeat';
+                  img.replaceWith(div);
+                });
+              }
+            });
+            const pdf = new window.jspdf.jsPDF({ unit: 'mm', format: 'a4' });
+            const margin = 12, maxW = 210 - margin * 2, maxH = 297 - margin * 2;
+            const ratio = Math.min(maxW / canvas.width, maxH / canvas.height);
+            const w = canvas.width * ratio, h = canvas.height * ratio;
+            pdf.addImage(canvas.toDataURL('image/jpeg', 0.92), 'JPEG', (210 - w) / 2, margin, w, h);
+            pdf.save(voucher.dataset.filename);
+            if (window.Swal) Swal.fire({ toast: true, position: window.innerWidth < 640 ? 'top' : 'top-end', icon: 'success', iconColor: '#047857', title: 'PDF downloaded', text: voucher.dataset.filename, showConfirmButton: false, timer: 2500, timerProgressBar: true, customClass: { popup: 'lg-swal-toast' } });
+          } catch (err) {
+            console.error(err);
+            window.print(); // fallback: the browser's own "Save as PDF"
+          } finally {
+            btn.disabled = false; label.textContent = text;
+          }
+        });
         document.getElementById('copy-link').addEventListener('click', async e => {
           const label = e.currentTarget.querySelector('span');
           const url = location.href.replace(/&new=1$/, '');

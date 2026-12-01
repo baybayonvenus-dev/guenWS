@@ -140,7 +140,7 @@ public_header('Services', 'services');
       ];
       $categories = ['all' => 'All', 'adventure' => 'Adventure', 'water' => 'Pools', 'food' => 'Food & picnic', 'relax' => 'Relax'];
       ?>
-      <div class="flex flex-wrap justify-center gap-2 mb-10" role="group" aria-label="Filter activities" data-activity-filters hidden>
+      <div class="flex flex-wrap justify-center gap-2 mb-10" role="group" aria-label="Filter activities" data-activity-filters style="display:none">
         <?php foreach ($categories as $key => $label): ?>
         <button type="button" data-filter="<?= $key ?>" aria-pressed="<?= $key === 'all' ? 'true' : 'false' ?>" class="min-h-[44px] px-5 rounded-full border text-sm font-bold transition-colors border-emerald-900/15 text-emerald-900 hover:bg-emerald-50 aria-pressed:bg-emerald-700 aria-pressed:text-white aria-pressed:border-emerald-700"><?= h($label) ?></button>
         <?php endforeach; ?>
@@ -168,13 +168,13 @@ public_header('Services', 'services');
         (function () {
           var bar = document.querySelector('[data-activity-filters]');
           if (!bar) return;
-          bar.hidden = false;
+          bar.style.display = '';
           bar.addEventListener('click', function (e) {
             var btn = e.target.closest('[data-filter]');
             if (!btn) return;
             bar.querySelectorAll('[data-filter]').forEach(function (b) { b.setAttribute('aria-pressed', String(b === btn)); });
             document.querySelectorAll('[data-activity]').forEach(function (card) {
-              card.hidden = btn.dataset.filter !== 'all' && card.dataset.activity !== btn.dataset.filter;
+              card.style.display = btn.dataset.filter === 'all' || card.dataset.activity === btn.dataset.filter ? '' : 'none';
             });
           });
         })();

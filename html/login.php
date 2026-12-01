@@ -36,7 +36,7 @@ auth_page_start('Sign in');
             <?= csrf_field() ?>
             <input type="hidden" name="next" value="<?= h($next) ?>">
             <?php if ($error !== null): ?>
-            <div role="alert" class="flex items-start gap-2 rounded-xl bg-red-50 border border-red-200 text-red-800 px-4 py-3 text-sm"><i class="fas fa-circle-exclamation mt-0.5" aria-hidden="true"></i><?= h($error) ?></div>
+            <div role="alert" data-flash="error" data-msg="<?= h($error) ?>" class="flex items-start gap-2 rounded-xl bg-red-50 border border-red-200 text-red-800 px-4 py-3 text-sm"><i class="fas fa-circle-exclamation mt-0.5" aria-hidden="true"></i><?= h($error) ?></div>
             <?php endif; ?>
             <div>
               <label for="email" class="<?= AUTH_LABEL ?>">Email</label>

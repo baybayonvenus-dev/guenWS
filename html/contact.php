@@ -116,7 +116,7 @@ public_header('Contact', 'contact', $extraHead);
                     To reserve a room or cottage, use <a href="book.php" class="inline-flex min-h-[44px] items-center text-emerald-700 font-semibold underline underline-offset-4">online booking</a>.</p>
 
                 <?php if ($errors !== []): ?>
-                <div role="alert" class="mb-6 flex items-start gap-3 rounded-xl bg-red-50 border border-red-200 text-red-800 px-4 py-3 text-sm">
+                <div role="alert" data-flash="error" data-msg="Please fix the highlighted fields and send again." class="mb-6 flex items-start gap-3 rounded-xl bg-red-50 border border-red-200 text-red-800 px-4 py-3 text-sm">
                     <i class="fas fa-circle-exclamation mt-0.5" aria-hidden="true"></i>
                     <span>Please fix the highlighted fields and send again.</span>
                 </div>

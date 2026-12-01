@@ -180,7 +180,8 @@ public_header('Book Your Stay', 'book');
             ? $monthParam : (parse_date($startValue) !== null && substr($startValue, 0, 7) >= $firstMonth ? substr($startValue, 0, 7) : $firstMonth);
         $prevMonth = date('Y-m', strtotime($month . '-01 -1 month'));
         $nextMonth = date('Y-m', strtotime($month . '-01 +1 month'));
-        $weeks = calendar_weeks($month, confirmed_ranges((int) $selected['id'], $today));
+        $ranges = confirmed_ranges((int) $selected['id'], $today);
+        $weeks = calendar_weeks($month, $ranges);
         $amenities = array_filter(array_map('trim', preg_split('/\R/', $selected['amenities']))); ?>
 
       <h2 class="text-sm font-bold uppercase tracking-wider text-emerald-900 mb-4">1. Pick a room or cottage</h2>
@@ -238,7 +239,8 @@ public_header('Book Your Stay', 'book');
             </div>
           </div>
         <form method="POST" action="book.php" class="lg:col-span-3 lg:col-start-3 lg:row-start-2 rounded-3xl border border-emerald-900/10 shadow-sm bg-white p-5 sm:p-8 space-y-6 h-fit" novalidate
-          id="choose-form" data-rate="<?= h($selected['rate']) ?>" data-room="<?= $isRoom ? '1' : '0' ?>" data-adult="<?= h((string) $fees['entrance_adult']) ?>" data-kid="<?= h((string) $fees['entrance_kid']) ?>">
+          id="choose-form" data-rate="<?= h($selected['rate']) ?>" data-room="<?= $isRoom ? '1' : '0' ?>" data-adult="<?= h((string) $fees['entrance_adult']) ?>" data-kid="<?= h((string) $fees['entrance_kid']) ?>"
+          data-capacity="<?= (int) $selected['capacity'] ?>" data-unit="<?= h($selected['name']) ?>" data-booked="<?= h((string) json_encode(array_map(static fn(array $r): array => [$r['start_date'], $r['end_date']], $ranges))) ?>">
           <?= csrf_field() ?>
           <input type="hidden" name="action" value="choose">
           <input type="hidden" name="unit_id" value="<?= (int) $selected['id'] ?>">
@@ -261,16 +263,24 @@ public_header('Book Your Stay', 'book');
             <?php else: ?>
             <p class="text-sm text-gray-500 self-end pb-3"><i class="fas fa-sun text-amber-500 mr-1" aria-hidden="true"></i>Day use, one day per booking.</p>
             <?php endif; ?>
+            <?php foreach ([['adults', 'Adults', 1], ['kids', 'Kids', 0]] as [$key, $text, $min]): ?>
             <div>
-              <label for="adults" class="<?= $label ?>">Adults</label>
-              <input type="number" id="adults" name="adults" min="1" max="<?= (int) $selected['capacity'] ?>" inputmode="numeric" value="<?= (int) ($values['adults'] ?? 1) ?>"
-                class="<?= $input ?> <?= isset($errors['guests']) ? 'border-red-400' : 'border-gray-200' ?>"<?= isset($errors['guests']) ? ' aria-invalid="true" aria-describedby="err-guests"' : '' ?>>
+              <label for="<?= $key ?>" class="<?= $label ?>"><?= $text ?></label>
+              <div class="flex items-center justify-between gap-2 rounded-xl border bg-gray-50/80 p-1.5 <?= isset($errors['guests']) ? 'border-red-400' : 'border-gray-200' ?>" data-stepper>
+                <button type="button" data-step="-1" data-target="<?= $key ?>" aria-label="Fewer <?= strtolower($text) ?>" class="w-11 h-11 shrink-0 rounded-lg bg-white border border-gray-200 text-emerald-800 shadow-sm hover:bg-emerald-50 disabled:opacity-40 disabled:cursor-not-allowed transition"><i class="fas fa-minus" aria-hidden="true"></i></button>
+                <input type="number" id="<?= $key ?>" name="<?= $key ?>" min="<?= $min ?>" max="<?= (int) $selected['capacity'] ?>" inputmode="numeric" value="<?= (int) ($values[$key] ?? $min) ?>"
+                  class="w-full min-w-0 text-center text-xl font-bold text-gray-900 bg-transparent border-0 focus:outline-none focus:ring-0 [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"<?= isset($errors['guests']) ? ' aria-invalid="true" aria-describedby="err-guests"' : '' ?>>
+                <button type="button" data-step="1" data-target="<?= $key ?>" aria-label="More <?= strtolower($text) ?>" class="w-11 h-11 shrink-0 rounded-lg bg-emerald-700 text-white shadow-sm hover:bg-emerald-800 disabled:opacity-40 disabled:cursor-not-allowed transition"><i class="fas fa-plus" aria-hidden="true"></i></button>
+              </div>
             </div>
-            <div>
-              <label for="kids" class="<?= $label ?>">Kids</label>
-              <input type="number" id="kids" name="kids" min="0" max="<?= (int) $selected['capacity'] ?>" inputmode="numeric" value="<?= (int) ($values['kids'] ?? 0) ?>"
-                class="<?= $input ?> <?= isset($errors['guests']) ? 'border-red-400' : 'border-gray-200' ?>">
+            <?php endforeach; ?>
+          </div>
+          <div class="-mt-2" aria-live="polite">
+            <div class="flex items-center justify-between text-xs font-semibold mb-1.5">
+              <span class="text-gray-500"><i class="fas fa-users text-emerald-600 mr-1" aria-hidden="true"></i><?= h($selected['name']) ?> fits up to <?= (int) $selected['capacity'] ?></span>
+              <span id="cap-text" class="text-emerald-800"></span>
             </div>
+            <div class="h-2 rounded-full bg-gray-100 overflow-hidden"><div id="cap-bar" class="h-full w-0 rounded-full bg-emerald-500 transition-all duration-300"></div></div>
           </div>
           <?php booking_field_error($errors, 'guests'); ?>
 
@@ -303,10 +313,69 @@ public_header('Book Your Stay', 'book');
           const form = document.getElementById('choose-form');
           const rate = parseFloat(form.dataset.rate), isRoom = form.dataset.room === '1';
           const feeAdult = parseFloat(form.dataset.adult), feeKid = parseFloat(form.dataset.kid);
+          const capacity = parseInt(form.dataset.capacity, 10), unitName = form.dataset.unit;
+          const booked = JSON.parse(form.dataset.booked || '[]'); // confirmed stays: [start, end) pairs
           const peso = n => '₱' + n.toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+          const fmt = d => new Date(d + 'T00:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+          const num = el => Math.max(0, parseInt(el.value, 10) || 0);
+          // SweetAlert toast when available (assets/ui.js loads it); the server checks everything again on submit.
+          function notify(icon, title, text) {
+            if (window.Swal) {
+              Swal.fire({ toast: true, position: window.innerWidth < 640 ? 'top' : 'top-end', icon, title, text: text || '',
+                showConfirmButton: false, showCloseButton: true, timer: 4500, timerProgressBar: true, customClass: { popup: 'lg-swal-toast' } });
+            }
+          }
+          function nextDay(d) { const t = new Date(d + 'T00:00:00Z'); t.setUTCDate(t.getUTCDate() + 1); return t.toISOString().slice(0, 10); }
+          function clash() {
+            const start = form.start_date.value;
+            if (!start) return null;
+            const end = isRoom ? form.end_date.value : nextDay(start);
+            if (!end || end <= start) return null;
+            return booked.find(([s, e]) => start < e && s < end) || null;
+          }
+
+          // Guests: steppers, capacity meter, and an automatic cap at the unit's capacity.
+          function guests(changed) {
+            let adults = Math.max(1, num(form.adults)), kids = num(form.kids);
+            if (adults + kids > capacity) {
+              if (changed === form.kids) kids = Math.max(0, capacity - adults); else adults = Math.max(1, capacity - kids);
+              if (adults + kids > capacity) kids = Math.max(0, capacity - adults);
+              notify('warning', unitName + ' fits up to ' + capacity + ' guests', 'We set the number to the maximum.');
+            }
+            form.adults.value = adults; form.kids.value = kids;
+            const total = adults + kids, full = total >= capacity;
+            document.getElementById('cap-text').textContent = total + ' / ' + capacity + ' guests' + (full ? ' · full' : '');
+            const bar = document.getElementById('cap-bar');
+            bar.style.width = Math.min(100, total / capacity * 100) + '%';
+            bar.classList.toggle('bg-amber-500', full); bar.classList.toggle('bg-emerald-500', !full);
+            form.querySelectorAll('[data-step="1"]').forEach(b => { b.disabled = full; });
+            form.querySelector('[data-step="-1"][data-target="adults"]').disabled = adults <= 1;
+            form.querySelector('[data-step="-1"][data-target="kids"]').disabled = kids <= 0;
+          }
+          form.querySelectorAll('[data-step]').forEach(btn => btn.addEventListener('click', () => {
+            const input = form[btn.dataset.target];
+            input.value = num(input) + parseInt(btn.dataset.step, 10);
+            guests(input); update();
+          }));
+          form.adults.addEventListener('change', () => { guests(form.adults); update(); });
+          form.kids.addEventListener('change', () => { guests(form.kids); update(); });
+
+          // Dates: warn at once when they overlap a confirmed stay.
+          function dates() {
+            const hit = clash();
+            [form.start_date, isRoom ? form.end_date : null].forEach(el => { if (el) el.classList.toggle('border-red-400', !!hit); });
+            if (hit) notify('error', 'Already booked', 'Booked from ' + fmt(hit[0]) + ' to ' + fmt(hit[1]) + '. Pick other dates.');
+          }
+          form.start_date.addEventListener('change', dates);
+          if (isRoom) form.end_date.addEventListener('change', dates);
+          form.addEventListener('submit', e => {
+            const hit = clash();
+            if (hit) { e.preventDefault(); notify('error', 'Those dates are taken', 'Booked from ' + fmt(hit[0]) + ' to ' + fmt(hit[1]) + '.'); }
+          });
+
           function update() {
             const start = form.start_date.value, end = isRoom ? form.end_date.value : start;
-            const adults = Math.max(0, parseInt(form.adults.value, 10) || 0), kids = Math.max(0, parseInt(form.kids.value, 10) || 0);
+            const adults = num(form.adults), kids = num(form.kids);
             let days = isRoom ? Math.round((new Date(end) - new Date(start)) / 86400000) : (start ? 1 : 0);
             if (isRoom && end && start && form.end_date.min !== start) form.end_date.min = start;
             if (!(days > 0)) { document.getElementById('estimate').textContent = '—'; return; }
@@ -316,6 +385,7 @@ public_header('Book Your Stay', 'book');
               peso(rate) + ' × ' + days + (isRoom ? (days === 1 ? ' night' : ' nights') : ' day') + ' + ' + peso(entrance) + ' entrance fees';
           }
           form.addEventListener('input', update);
+          guests(null);
           update();
         })();
       </script>
@@ -337,9 +407,9 @@ public_header('Book Your Stay', 'book');
           <input type="hidden" name="action" value="details">
           <h2 class="text-sm font-bold uppercase tracking-wider text-emerald-900 pb-5 border-b border-emerald-900/10">Your details</h2>
           <?php if ($errors !== []): ?>
-          <div role="alert" class="flex items-start gap-3 rounded-xl bg-red-50 border border-red-200 text-red-800 px-4 py-3 text-sm"><i class="fas fa-circle-exclamation mt-0.5" aria-hidden="true"></i>Please fix the highlighted fields.</div>
+          <div role="alert" data-flash="error" data-msg="Please fix the highlighted fields." class="flex items-start gap-3 rounded-xl bg-red-50 border border-red-200 text-red-800 px-4 py-3 text-sm"><i class="fas fa-circle-exclamation mt-0.5" aria-hidden="true"></i>Please fix the highlighted fields.</div>
           <?php endif; ?>
-          <div class="flex items-center gap-3 rounded-xl bg-emerald-50 border border-emerald-100 px-4 py-3 text-sm text-emerald-900">
+          <div data-flash="info" data-title="Booking as <?= h($account['email'] ?? '') ?>" data-msg="Updates about this booking go to your account." class="flex items-center gap-3 rounded-xl bg-emerald-50 border border-emerald-100 px-4 py-3 text-sm text-emerald-900">
             <i class="fas fa-circle-user text-lg" aria-hidden="true"></i>
             <span>Booking as <strong><?= h($account['email'] ?? '') ?></strong>. Updates about this booking go to your account.</span>
           </div>
@@ -387,12 +457,12 @@ public_header('Book Your Stay', 'book');
             <tfoot><tr class="border-t-2 border-emerald-100"><td class="pt-5 font-bold text-gray-900">Total</td><td class="pt-5 text-right text-3xl tracking-tight font-bold text-emerald-700"><?= h(money($quote['total'])) ?></td></tr></tfoot>
           </table>
           <?php endif; ?>
-          <p class="mt-8 flex items-start gap-3 rounded-2xl bg-amber-50 border border-amber-200 text-amber-900 p-5 text-sm leading-relaxed">
+          <p data-js-hide class="mt-8 flex items-start gap-3 rounded-2xl bg-amber-50 border border-amber-200 text-amber-900 p-5 text-sm leading-relaxed">
             <i class="fas fa-circle-info mt-0.5" aria-hidden="true"></i>
             This is a booking request. The resort will confirm it, and you can follow its status on the next page. No payment is taken online.
           </p>
         </div>
-        <form method="POST" action="book.php" class="bg-[#f3f5eb] border-t border-emerald-900/10 p-5 sm:p-8 flex flex-col-reverse sm:flex-row gap-3">
+        <form method="POST" action="book.php" data-confirm="Send booking request?" data-confirm-text="The resort will confirm it, and you can follow its status on the next page. No payment is taken online." data-confirm-button="Send request" data-confirm-icon="info" class="bg-[#f3f5eb] border-t border-emerald-900/10 p-5 sm:p-8 flex flex-col-reverse sm:flex-row gap-3">
           <?= csrf_field() ?>
           <input type="hidden" name="action" value="submit">
           <?php if ($quote !== null): ?><input type="hidden" name="draft_sig" value="<?= h(draft_signature($draft, $quote)) ?>"><?php endif; ?>

@@ -92,7 +92,7 @@ function reservation_by_token(string $token): ?array
     if (!preg_match('/^[a-f0-9]{32}$/', $token)) {
         return null;
     }
-    return db_one('SELECT r.*, u.name AS unit_name, u.type AS unit_type FROM reservations r
+    return db_one('SELECT r.*, u.name AS unit_name, u.type AS unit_type, u.photo AS unit_photo FROM reservations r
         JOIN units u ON u.id = r.unit_id WHERE r.token = ?', 's', [$token]);
 }
 

@@ -47,7 +47,7 @@ auth_page_start('Enter code', 'register.php');
           <form method="POST" action="verify.php" class="mt-7 space-y-4" data-autosubmit data-busy>
             <?= csrf_field() ?>
             <?php if ($error !== null && $error !== ''): ?>
-            <div role="alert" class="flex items-start gap-2 rounded-xl bg-red-50 border border-red-200 text-red-800 px-4 py-3 text-sm"><i class="fas fa-circle-exclamation mt-0.5" aria-hidden="true"></i><?= h($error) ?></div>
+            <div role="alert" data-flash="error" data-msg="<?= h($error) ?>" class="flex items-start gap-2 rounded-xl bg-red-50 border border-red-200 text-red-800 px-4 py-3 text-sm"><i class="fas fa-circle-exclamation mt-0.5" aria-hidden="true"></i><?= h($error) ?></div>
             <?php endif; ?>
             <div>
               <label for="code" class="<?= AUTH_LABEL ?>">Verification code</label>

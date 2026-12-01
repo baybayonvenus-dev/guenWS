@@ -1,0 +1,7 @@
+# Uploaded files are images only: never run scripts here, and serve only our random-named images.
+php_flag engine off
+RemoveHandler .php .phtml .phar
+Require all denied
+<FilesMatch "(?i)^[a-f0-9]{32}\.(jpg|png|webp)$">
+  Require all granted
+</FilesMatch>

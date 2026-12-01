@@ -1,0 +1,8 @@
+# Private: Gmail App Password (copy config/mail.example.php to make your own)
+config/mail.php
+# Database copies: guest names, emails and password hashes
+database/saved/
+# Demo-mode mail log
+storage/*.log
+# Coding-agent working notes
+.superpowers/

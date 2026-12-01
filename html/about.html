@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lagalag Mountain Resort - About</title>
+  <link rel="icon" type="image/svg+xml" href="../images/logo-mark.svg">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@300;400;500;600&family=Montserrat:ital,wght@1,800&display=swap"
+    rel="stylesheet">
+
+  <style>
+    /* Photo page headers (Codex AI illustrations): slow zoom, dark overlay, light text */
+    .photo-hero { position: relative; isolation: isolate; background-color: #064e3b !important; color: #fff; overflow: hidden; }
+    .photo-hero::before { content: ''; position: absolute; inset: 0; z-index: -2; background: var(--hero) center / cover no-repeat; animation: heroZoom 18s ease-out both; }
+    .photo-hero::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(2, 44, 34, .55), rgba(2, 44, 34, .8)); }
+    @keyframes heroZoom { from { transform: scale(1.15); } to { transform: scale(1); } }
+    .photo-hero h1, .photo-hero h2 { color: #fff !important; }
+    .photo-hero p { color: rgba(236, 253, 245, .9) !important; }
+    .photo-hero .text-emerald-600, .photo-hero .text-emerald-700, .photo-hero .text-emerald-800, .photo-hero .text-gray-500 { color: #6ee7b7 !important; }
+    .photo-hero .hero-note { position: absolute; right: 16px; bottom: 10px; font-size: 11px; color: rgba(255, 255, 255, .55) !important; }
+    @media (prefers-reduced-motion: reduce) { .photo-hero::before { animation: none; } }
+    .logo-word { font-family: 'Montserrat', 'Inter', sans-serif; font-style: italic; font-weight: 800; letter-spacing: -0.01em; }
+    .serif {
+      font-family: 'Playfair Display', serif;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+
+    
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    #backToTop {
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(20px) scale(0.8);
+      transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    #backToTop.visible {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0) scale(1);
+    }
+
+    #backToTop:hover {
+      transform: translateY(-4px) scale(1.05);
+      box-shadow: 0 10px 25px -5px rgba(16, 185, 129, 0.4);
+    }
+
+    #backToTop:active {
+      transform: translateY(0) scale(0.95);
+    }
+  </style>
+</head>
+
+<body class="bg-white text-gray-700 overflow-x-hidden pb-20 md:pb-0">
+
+  
+  <header
+    class="sticky top-0 z-50 bg-emerald-800/95 backdrop-blur-md shadow-lg shadow-emerald-900/20 transition-all duration-300"
+    id="main-header">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10">
+      <div class="flex items-center justify-between h-16 lg:h-18">
+
+        
+        <a href="../index.html" class="flex items-center gap-3 group">
+          <img src="../images/logo-mark.svg" alt="" class="w-9 h-9 rounded-lg shadow-sm group-hover:scale-105 transition-transform duration-300">
+          <div class="flex flex-col">
+            <span class="logo-word text-xl text-white tracking-tight leading-none">LAGALAG</span>
+            <span class="text-[9px] text-emerald-200/70 uppercase tracking-[0.25em] font-medium">Mountain Resort</span>
+          </div>
+        </a>
+
+        
+        <nav class="hidden md:flex items-center gap-1">
+          <a href="../index.html"
+            class="px-4 py-2 text-[11px] uppercase font-bold tracking-[0.2em] text-white/70 hover:text-white rounded-lg hover:bg-white/10 transition-all duration-200 relative group">
+            Home
+            <span
+              class="absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-0.5 bg-white group-hover:w-4/5 transition-all duration-300"></span>
+          </a>
+          <a href="about.html"
+            class="px-4 py-2 text-[11px] uppercase font-bold tracking-[0.2em] text-white/90 hover:text-white rounded-lg hover:bg-white/10 transition-all duration-200 relative group active-nav">
+            About
+            <span
+              class="absolute bottom-0 left-1/2 -translate-x-1/2 w-4/5 h-0.5 bg-white transition-all duration-300"></span>
+          </a>
+          <a href="gallery.php"
+            class="px-4 py-2 text-[11px] uppercase font-bold tracking-[0.2em] text-white/70 hover:text-white rounded-lg hover:bg-white/10 transition-all duration-200 relative group">
+            Gallery
+            <span
+              class="absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-0.5 bg-white group-hover:w-4/5 transition-all duration-300"></span>
+          </a>
+          <a href="services.php"
+            class="px-4 py-2 text-[11px] uppercase font-bold tracking-[0.2em] text-white/70 hover:text-white rounded-lg hover:bg-white/10 transition-all duration-200 relative group">
+            Services
+            <span
+              class="absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-0.5 bg-white group-hover:w-4/5 transition-all duration-300"></span>
+          </a>
+          <a href="contact.php"
+            class="px-4 py-2 text-[11px] uppercase font-bold tracking-[0.2em] text-white/70 hover:text-white rounded-lg hover:bg-white/10 transition-all duration-200 relative group">
+            Contact
+            <span
+              class="absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-0.5 bg-white group-hover:w-4/5 transition-all duration-300"></span>
+          </a>
+        </nav>
+
+        
+        <div class="flex items-center gap-4">
+          <a href="login.php" class="hidden sm:inline-flex items-center gap-2 px-3 py-2.5 text-xs font-bold uppercase tracking-wider text-white/85 hover:text-white rounded-lg hover:bg-white/10 transition-colors"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5.1 17.8A9 9 0 0112 15a9 9 0 016.9 2.8M15 9a3 3 0 11-6 0 3 3 0 016 0zm6 3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>My account</a>
+          <a href="book.php"
+            class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 bg-white text-emerald-800 text-xs font-bold uppercase tracking-wider rounded-lg hover:bg-emerald-50 hover:scale-105 active:scale-95 transition-all duration-200 shadow-md">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+            </svg>
+            Book Now
+          </a>
+
+          <button id="mobile-menu-btn"
+            class="md:hidden w-10 h-10 rounded-lg bg-white/10 flex items-center justify-center text-white hover:bg-white/20 transition-colors"
+            aria-label="Toggle menu" aria-expanded="false">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="md:hidden hidden bg-emerald-800/98 backdrop-blur-lg border-t border-white/10">
+      <div class="px-6 py-4 space-y-1">
+        <a href="../index.html"
+          class="block px-4 py-3 text-sm uppercase font-bold tracking-wider text-white/70 hover:text-white hover:bg-white/5 rounded-lg transition-colors">Home</a>
+        <a href="about.html"
+          class="block px-4 py-3 text-sm uppercase font-bold tracking-wider text-white bg-white/10 rounded-lg">About</a>
+        <a href="gallery.php"
+          class="block px-4 py-3 text-sm uppercase font-bold tracking-wider text-white/70 hover:text-white hover:bg-white/5 rounded-lg transition-colors">Gallery</a>
+        <a href="services.php"
+          class="block px-4 py-3 text-sm uppercase font-bold tracking-wider text-white/70 hover:text-white hover:bg-white/5 rounded-lg transition-colors">Services</a>
+        <a href="contact.php"
+          class="block px-4 py-3 text-sm uppercase font-bold tracking-wider text-white/70 hover:text-white hover:bg-white/5 rounded-lg transition-colors">Contact</a>
+        <a href="book.php"
+          class="block px-4 py-3 mt-2 text-sm uppercase font-bold tracking-wider text-emerald-800 bg-white rounded-lg text-center">Book
+          Now</a>
+      </div>
+    </div>
+  </header>
+
+ 
+  <section class="photo-hero relative py-32 lg:py-40 overflow-hidden" style="--hero:url(../images/page-about.webp)">
+    <span class="hero-note">Header photo: AI illustration</span>
+    <div
+      class="absolute top-0 right-0 w-[600px] h-[600px] bg-emerald-100/30 rounded-full blur-3xl -translate-y-1/2 translate-x-1/4 pointer-events-none">
+    </div>
+    <div class="max-w-7xl mx-auto px-6 text-center relative z-10">
+      <span class="reveal inline-block uppercase tracking-[0.4em] text-emerald-600 text-xs font-bold mb-6">Legacy &
+        Landscape</span>
+      <h1 class="reveal serif text-5xl md:text-7xl text-gray-900 leading-tight">Our Story</h1>
+      <p class="reveal mt-6 text-gray-500 text-lg max-w-2xl mx-auto">Discover the passion behind Lagalag and our
+        commitment to preserving the natural beauty of Antique's mountains.</p>
+    </div>
+  </section>
+
+ 
+  <section class="py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10">
+      <div class="grid lg:grid-cols-2 gap-16 items-center">
+
+        <div class="reveal relative group">
+          <div
+            class="absolute -inset-4 bg-emerald-100/50 rounded-[2.5rem] -rotate-2 group-hover:-rotate-1 transition-transform duration-700">
+          </div>
+          <div
+            class="absolute -inset-4 bg-emerald-50/50 rounded-[2.5rem] rotate-1 group-hover:rotate-2 transition-transform duration-700">
+          </div>
+          <img src="../images/outstorygallery.webp"
+            class="relative rounded-3xl shadow-2xl hover:scale-[1.02] transition duration-700 w-full object-cover h-[400px] lg:h-[600px]"
+            alt="Resort View">
+          <div class="absolute -bottom-6 -right-6 bg-white rounded-2xl shadow-xl p-4 hidden lg:block">
+            <div class="flex items-center gap-3">
+              <div class="w-12 h-12 rounded-full bg-emerald-100 flex items-center justify-center">
+                <svg class="w-6 h-6 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+                </svg>
+              </div>
+              <div>
+                <p class="text-xs text-gray-500 uppercase tracking-wider">Est.</p>
+                <p class="font-bold text-gray-900">2020</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="space-y-8">
+          <div class="reveal">
+            <p class="text-emerald-700 italic text-2xl mb-4 serif">A Sanctuary in the Heart of Hamtic</p>
+            <p class="text-lg text-gray-500 leading-relaxed mb-6">
+              Located in the lush mountains of Hamtic, Lagalag Mountain Resort is a refreshing destination where nature
+              meets comfort. We provide a calm environment tailored for those seeking a sanctuary away from the hustle
+              of city life.
+            </p>
+            <p class="text-lg text-gray-500 leading-relaxed">
+              Our mission is to showcase the raw beauty of Antique while promoting sustainable tourism. With scenic
+              views, modern amenities, and a deep respect for the environment, we create experiences that linger in your
+              memory long after you leave.
+            </p>
+          </div>
+
+          <div class="space-y-6 pt-4">
+            <a href="https://www.google.com/maps/search/Bongbongan+II,+Hamtic,+Antique" target="_blank"
+              class="reveal flex items-center gap-5 group cursor-pointer p-4 rounded-2xl hover:bg-gray-50 transition-colors duration-300">
+              <div
+                class="w-14 h-14 rounded-2xl bg-emerald-100 flex items-center justify-center text-emerald-600 transition-all duration-300 group-hover:bg-emerald-600 group-hover:text-white group-hover:scale-110 shadow-sm shrink-0">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-bold text-gray-900 text-lg group-hover:text-emerald-700 transition-colors">Prime
+                  Location</h3>
+                <p class="text-gray-500 text-sm">Bongbongan II, Hamtic, Antique — nestled in the mountains with
+                  panoramic views.</p>
+              </div>
+            </a>
+
+            <a href="gallery.php"
+              class="reveal flex items-center gap-5 group cursor-pointer p-4 rounded-2xl hover:bg-gray-50 transition-colors duration-300"
+              style="transition-delay: 100ms;">
+              <div
+                class="w-14 h-14 rounded-2xl bg-emerald-100 flex items-center justify-center text-emerald-600 transition-all duration-300 group-hover:bg-emerald-600 group-hover:text-white group-hover:scale-110 shadow-sm shrink-0">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-bold text-gray-900 text-lg group-hover:text-emerald-700 transition-colors">Nature &
+                  Tranquility</h3>
+                <p class="text-gray-500 text-sm">Experience peaceful surroundings, fresh mountain air, and the iconic
+                  sea of clouds.</p>
+              </div>
+            </a>
+
+            <a href="services.php"
+              class="reveal flex items-center gap-5 group cursor-pointer p-4 rounded-2xl hover:bg-gray-50 transition-colors duration-300"
+              style="transition-delay: 200ms;">
+              <div
+                class="w-14 h-14 rounded-2xl bg-emerald-100 flex items-center justify-center text-emerald-600 transition-all duration-300 group-hover:bg-emerald-600 group-hover:text-white group-hover:scale-110 shadow-sm shrink-0">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-bold text-gray-900 text-lg group-hover:text-emerald-700 transition-colors">Sustainable
+                  Practices</h3>
+                <p class="text-gray-500 text-sm">Eco-friendly operations that protect the environment while delivering
+                  comfort.</p>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-24 bg-gray-900 text-white relative overflow-hidden">
+    <div class="absolute top-0 left-0 w-full h-full opacity-20">
+      <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-emerald-600 rounded-full blur-[120px]"></div>
+      <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-emerald-800 rounded-full blur-[120px]"></div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-6 lg:px-10 relative z-10">
+      <div class="text-center mb-16">
+        <span class="reveal inline-block uppercase tracking-[0.4em] text-emerald-400 text-xs font-bold mb-4">Our
+          Foundation</span>
+        <h2 class="reveal serif text-4xl md:text-5xl mb-6">What Defines Us</h2>
+        <div class="w-20 h-1 bg-emerald-500 mx-auto rounded-full"></div>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-8 lg:gap-12">
+        <div
+          class="reveal bg-white/5 backdrop-blur-sm rounded-3xl p-8 border border-white/10 hover:bg-white/10 transition-all duration-500 group">
+          <div
+            class="w-14 h-14 rounded-2xl bg-emerald-500/20 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+            <svg class="w-7 h-7 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+          <h3 class="serif text-2xl text-emerald-400 mb-4">Sustainability</h3>
+          <p class="text-gray-400 leading-relaxed">Protecting the ridges of Antique by using natural spring water, solar
+            energy, and eco-friendly waste management systems.</p>
+        </div>
+
+        <div
+          class="reveal bg-white/5 backdrop-blur-sm rounded-3xl p-8 border border-white/10 hover:bg-white/10 transition-all duration-500 group"
+          style="transition-delay: 150ms;">
+          <div
+            class="w-14 h-14 rounded-2xl bg-emerald-500/20 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+            <svg class="w-7 h-7 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+            </svg>
+          </div>
+          <h3 class="serif text-2xl text-emerald-400 mb-4">Community</h3>
+          <p class="text-gray-400 leading-relaxed">Supporting local farmers and guides from the Bongbongan area, sharing
+            the heart and culture of our home with every guest.</p>
+        </div>
+
+        <div
+          class="reveal bg-white/5 backdrop-blur-sm rounded-3xl p-8 border border-white/10 hover:bg-white/10 transition-all duration-500 group"
+          style="transition-delay: 300ms;">
+          <div
+            class="w-14 h-14 rounded-2xl bg-emerald-500/20 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+            <svg class="w-7 h-7 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+            </svg>
+          </div>
+          <h3 class="serif text-2xl text-emerald-400 mb-4">Wellness</h3>
+          <p class="text-gray-400 leading-relaxed">A digital-detox zone where the goal is to breathe, rest, and
+            reconnect with your inner self amidst nature's symphony.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+ 
+  <section class="py-24 bg-emerald-50 px-6">
+    <div class="max-w-4xl mx-auto text-center reveal">
+      <h2 class="serif text-4xl md:text-5xl text-gray-900 mb-6">Ready to Experience Lagalag?</h2>
+      <p class="text-gray-500 text-lg mb-10 max-w-2xl mx-auto">Book your stay now and immerse yourself in the
+        tranquility of Antique's mountains. Your sanctuary awaits.</p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <a href="book.php"
+          class="inline-flex items-center justify-center gap-2 px-8 py-4 bg-emerald-700 text-white font-bold uppercase tracking-wider rounded-full hover:bg-emerald-800 hover:scale-105 active:scale-95 transition-all duration-200 shadow-lg">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+          </svg>
+          Book Your Stay
+        </a>
+        <a href="contact.php"
+          class="inline-flex items-center justify-center gap-2 px-8 py-4 border-2 border-emerald-700 text-emerald-700 font-bold uppercase tracking-wider rounded-full hover:bg-emerald-700 hover:text-white transition-all duration-200">
+          Contact Us
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="bg-[#0a0f1a] text-slate-400 relative overflow-hidden">
+    
+ 
+    <div
+      class="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-emerald-900/10 rounded-full blur-[100px] pointer-events-none">
+    </div>
+
+    <div class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 py-16 lg:py-20 relative z-10">
+  
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-10 lg:gap-16 mb-14">
+
+        
+        <div class="text-center md:text-left">
+          <h3 class="text-white font-bold text-base tracking-[0.15em] uppercase mb-4">Lagalag Mountain Resort</h3>
+          <p class="text-sm leading-relaxed text-slate-400 mb-6 max-w-xs mx-auto md:mx-0">
+            Escape to the pristine mountains of Antique. Where nature meets tranquility.
+          </p>
+          <div class="flex justify-center md:justify-start gap-3">
+            <a href="https://www.facebook.com/profile.php?id=100090278124690"
+              class="w-10 h-10 rounded-full bg-slate-800/80 hover:bg-emerald-600/90 text-slate-400 hover:text-white flex items-center justify-center transition-all duration-300 hover:scale-110 hover:-translate-y-0.5"
+              aria-label="Facebook">
+              <svg class="w-[18px] h-[18px]" fill="currentColor" viewBox="0 0 24 24">
+                <path
+                  d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+              </svg>
+            </a>
+            <a href="https://www.instagram.com/lagalagmountainresort/"
+              class="w-10 h-10 rounded-full bg-slate-800/80 hover:bg-emerald-600/90 text-slate-400 hover:text-white flex items-center justify-center transition-all duration-300 hover:scale-110 hover:-translate-y-0.5"
+              aria-label="Instagram">
+              <svg class="w-[18px] h-[18px]" fill="currentColor" viewBox="0 0 24 24">
+                <path
+                  d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z" />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+       
+        <div class="text-center">
+          <h4 class="text-white font-semibold text-xs uppercase tracking-[0.2em] mb-5">Quick Links</h4>
+          <ul class="space-y-3 text-sm">
+            <li>
+              <a href="../index.html"
+                class="text-slate-400 hover:text-emerald-400 transition-colors duration-200 inline-block relative group">
+                Home
+                <span
+                  class="absolute -bottom-0.5 left-0 w-0 h-px bg-emerald-400 group-hover:w-full transition-all duration-300"></span>
+              </a>
+            </li>
+            <li>
+              <a href="about.html"
+                class="text-slate-400 hover:text-emerald-400 transition-colors duration-200 inline-block relative group">
+                About
+                <span
+                  class="absolute -bottom-0.5 left-0 w-0 h-px bg-emerald-400 group-hover:w-full transition-all duration-300"></span>
+              </a>
+            </li>
+            <li>
+              <a href="gallery.php"
+                class="text-slate-400 hover:text-emerald-400 transition-colors duration-200 inline-block relative group">
+                Gallery
+                <span
+                  class="absolute -bottom-0.5 left-0 w-0 h-px bg-emerald-400 group-hover:w-full transition-all duration-300"></span>
+              </a>
+            </li>
+            <li>
+              <a href="services.php"
+                class="text-slate-400 hover:text-emerald-400 transition-colors duration-200 inline-block relative group">
+                Services
+                <span
+                  class="absolute -bottom-0.5 left-0 w-0 h-px bg-emerald-400 group-hover:w-full transition-all duration-300"></span>
+              </a>
+            </li>
+            <li>
+              <a href="contact.php"
+                class="text-slate-400 hover:text-emerald-400 transition-colors duration-200 inline-block relative group">
+                Contact
+                <span
+                  class="absolute -bottom-0.5 left-0 w-0 h-px bg-emerald-400 group-hover:w-full transition-all duration-300"></span>
+              </a>
+            </li>
+          </ul>
+        </div>
+       
+        <div class="text-center md:text-right">
+          <h4 class="text-white font-semibold text-xs uppercase tracking-[0.2em] mb-5">Contact</h4>
+          <ul class="space-y-3 text-sm">
+            <li class="flex items-center justify-center md:justify-end gap-2 text-slate-400">
+              <svg class="w-3.5 h-3.5 text-emerald-500/60" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+               Bongbongan II, Hamtic, Antique
+            </li>
+            <li>
+              <a href="mailto:info@lagalagresort.com"
+                class="text-slate-400 hover:text-emerald-400 transition-colors duration-200 inline-flex items-center justify-center md:justify-end gap-2 group">
+                <svg class="w-3.5 h-3.5 text-emerald-500/60 group-hover:text-emerald-400 transition-colors" fill="none"
+                  stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                </svg>
+                lagalagmountainresort@gmail.com
+              </a>
+            </li>
+            <li>
+              <a href="tel:+631234567890"
+                class="text-slate-400 hover:text-emerald-400 transition-colors duration-200 inline-flex items-center justify-center md:justify-end gap-2 group">
+                <svg class="w-3.5 h-3.5 text-emerald-500/60 group-hover:text-emerald-400 transition-colors" fill="none"
+                  stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                </svg>
+                +63 123 456 7890
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      
+      <div class="h-px w-full bg-gradient-to-r from-transparent via-slate-700/50 to-transparent mb-8"></div>
+
+  
+      <div class="flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-slate-500">
+        <p class="flex items-center gap-2">
+          <span class="w-1.5 h-1.5 bg-emerald-500/50 rounded-full"></span>
+          &copy; 2026 Lagalag Mountain Resort. All rights reserved.
+        </p>
+        <div class="flex gap-6">
+          <a href="#" class="hover:text-slate-300 transition-colors duration-200">Privacy Policy</a>
+          <a href="#" class="hover:text-slate-300 transition-colors duration-200">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+ 
+  <a href="book.php" class="md:hidden fixed bottom-4 left-4 right-20 z-40 flex items-center justify-center gap-2 min-h-[48px] bg-emerald-700 text-white rounded-full font-bold uppercase tracking-wider text-sm shadow-lg shadow-emerald-900/30">Reserve</a>
+
+ 
+  <button id="backToTop" aria-label="Back to top"
+    class="fixed bottom-6 right-6 z-50 w-12 h-12 rounded-full bg-emerald-700 text-white shadow-lg shadow-emerald-900/30 flex items-center justify-center cursor-pointer border border-emerald-600/50 backdrop-blur-sm">
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+      stroke-linejoin="round" viewBox="0 0 24 24">
+      <path d="M18 15l-6-6-6 6" />
+    </svg>
+  </button>
+
+  <script>
+    
+    function reveal() {
+      const reveals = document.querySelectorAll(".reveal");
+      reveals.forEach(el => {
+        const elementTop = el.getBoundingClientRect().top;
+        if (elementTop < window.innerHeight - 100) {
+          el.classList.add("show");
+        }
+      });
+    }
+    window.addEventListener("scroll", reveal);
+    window.addEventListener("load", reveal);
+
+    // Mobile menu toggle
+    const btn = document.getElementById('mobile-menu-btn');
+    const menu = document.getElementById('mobile-menu');
+
+    btn.addEventListener('click', () => {
+      const isOpen = !menu.classList.contains('hidden');
+      menu.classList.toggle('hidden');
+      btn.setAttribute('aria-expanded', !isOpen);
+    });
+
+    
+    let lastScroll = 0;
+    const header = document.getElementById('main-header');
+
+    window.addEventListener('scroll', () => {
+      const currentScroll = window.pageYOffset;
+      if (currentScroll > 50) {
+        header.classList.add('shadow-xl', 'bg-emerald-900/95');
+        header.classList.remove('bg-emerald-800/95');
+      } else {
+        header.classList.remove('shadow-xl', 'bg-emerald-900/95');
+        header.classList.add('bg-emerald-800/95');
+      }
+      lastScroll = currentScroll;
+    });
+
+   
+    const backToTopBtn = document.getElementById('backToTop');
+
+    function toggleBackToTop() {
+      if (window.pageYOffset > 400) {
+        backToTopBtn.classList.add('visible');
+      } else {
+        backToTopBtn.classList.remove('visible');
+      }
+    }
+
+    window.addEventListener('scroll', toggleBackToTop);
+
+    backToTopBtn.addEventListener('click', () => {
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+      });
+    });
+  </script>
+
+</body>
+
+</html>

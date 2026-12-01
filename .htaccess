@@ -1,0 +1,4 @@
+# Hide dotfiles such as .vercelignore. Internal folders have their own .htaccess.
+<FilesMatch "^\.">
+  Require all denied
+</FilesMatch>

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 80">
+  <g transform="translate(0 1) scale(1.25)">
+    <circle cx="44" cy="18.5" r="4.5" fill="#34d399"/>
+    <path fill="#047857" d="M8 46 25 22a2.5 2.5 0 0 1 4 0l8.5 12 4-5a2 2 0 0 1 3.2.1L56 46v2a5 5 0 0 1-5 5H13a5 5 0 0 1-5-5Z"/>
+    <path fill="#065f46" d="M8 46c9 0 15-6 21-10a6 6 0 0 1 7 0l20 10v2a5 5 0 0 1-5 5H13a5 5 0 0 1-5-5Z"/>
+  </g>
+  <g fill="#065f46" font-family="Georgia, 'Times New Roman', serif">
+    <text x="90" y="46" font-size="44" font-weight="700" textLength="250" lengthAdjust="spacing">LAGALAG</text>
+    <text x="91" y="65" font-size="11.5" letter-spacing="4" textLength="248" lengthAdjust="spacing">MOUNTAIN RESORT</text>
+  </g>
+</svg>

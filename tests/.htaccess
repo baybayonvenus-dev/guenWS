@@ -1,0 +1,2 @@
+# Internal files: never served by Apache.
+Require all denied

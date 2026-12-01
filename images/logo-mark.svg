@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="mountain" x1="18" y1="53" x2="112" y2="103" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#047857"/>
+      <stop offset="1" stop-color="#14b8a6"/>
+    </linearGradient>
+    <linearGradient id="foothill" x1="26" y1="87" x2="103" y2="113" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#047857"/>
+      <stop offset="1" stop-color="#0d9488"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="#fdfbf5"/>
+  <circle cx="86" cy="43" r="18" fill="#34d399"/>
+  <path d="M9 94 44 41Q48 35 52 41L69 63 78 51Q82 46 86 51L119 94Q123 100 119 106Q116 112 108 112H20Q12 112 9 106Q6 101 9 94Z" fill="url(#mountain)"/>
+  <path d="M9 96 33 79Q38 75 43 79L65 95 83 80Q88 76 93 80L120 100Q120 112 108 112H20Q8 112 9 100Z" fill="url(#foothill)"/>
+  <path d="M63 108C78 99 48 98 60 88L66 83" stroke="#34d399" stroke-width="7" stroke-linecap="round"/>
+</svg>

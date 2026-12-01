@@ -1,0 +1,16 @@
+The user has APPROVED the design and explicitly said do it now. Implement the real UI changes now; do not stop at a plan or ask for more approval. Use your current Hydrogen XHigh model to edit this existing PHP project in place.
+
+Read and execute:
+- docs/superpowers/specs/2026-11-29-admin-content-redesign-design.md
+- docs/superpowers/plans/2026-11-29-admin-content-redesign.md
+- docs/uiux/2026-11-29-admin-content-prompts.md (shared contract and all six UI/UX prompts)
+
+Scope: CONTENT INSIDE Dashboard, Reports, Reservations, Accommodations, Gallery, Messages. The user corrected us twice: keep the SIDEBAR unchanged and upgrade what appears inside each tab. Also keep topbar, login, public website and backend behavior intact.
+
+Execute all six prompts sequentially in this one task, with a shared content design system. Implement meaningful page-specific compositions rather than only recoloring existing panels. Warm ivory canvas, precise readable type, restrained emerald actions and status colors, thin dividers, clean tables and grouped forms. Include the Reports chart from the actual existing month arrays, Reservations detail view and Messages reader state. No fake stats, dead buttons, pretend filtering, new dependencies, new framework or build step. Existing navigation and forms must work without JS; image previews and confirm dialogs remain enhancements. Support 1440/1024/768/390 widths and reduced motion.
+
+Files you may edit: admin/dashboard.php, admin/reports.php, admin/reservations.php, admin/reservation.php, admin/accommodations.php, admin/gallery.php, admin/messages.php, admin/_layout.php (content helpers ONLY), admin/assets/admin.css, admin/assets/admin.js. Do not change any other application files. Do not edit admin_page_start(), admin_page_end(), sidebar/topbar markup, sidebar/topbar/login CSS, includes/ business logic, database, config, public pages or authentication. Do not read mail credentials, private guest records or email outboxes. Do not mutate the actual database or send email. No Git repository exists: do not initialize Git or attempt commits/worktrees.
+
+Preserve all current CSRF, escaping, route/form/query contracts, PHP 8.0 compatibility, uploads, conflict locks and action semantics. Do not copy pseudocode blindly; inspect actual variables and markup. Existing admin backup for comparison is C:/Users/janna/AppData/Local/Temp/lagalag-admin-before-ceda71e7/admin. Consolidate content CSS with precise scope without changing the shell styles. Be careful that min-width and grid layouts cannot widen the document. Keep confirm logic submitter-aware and keyboard-safe without losing the clicked button value. Avoid adding boilerplate tests for cosmetic layout; the existing relevant tests will be rerun independently.
+
+You can run local syntax checks using C:/xampp/php/php.exe -l and node --check admin/assets/admin.js. After editing, verify modified PHP syntax and JS syntax. Do not claim a browser check you did not do. Return a concise summary of files changed, tab-specific improvements and actual checks run. Complete the actual code edits before returning.

@@ -1,0 +1,35 @@
+Implement the user-requested email reply feature directly inside the existing Messages UI. Use the current emerald/ivory inbox design. Work now; the user already authorized immediate implementation and automatic approvals. Read docs/superpowers/specs/2026-11-29-message-replies-design.md and docs/superpowers/plans/2026-11-29-message-replies.md, then implement. This is a PHP 8.0/MySQL project without a Git repository. Do not initialize Git.
+
+The parent has written and RUN failing tests first. Existing baseline is 135 passing checks. The new failures confirm the service, template, migration and composer are absent. Read tests/message_replies_test.php, tests/message_reply_http_test.php, and the new message reply test in tests/admin_ui_test.php as exact contracts. Do NOT modify tests. Do NOT run DB or HTTP tests: the parent runs these sequentially after your task finishes to avoid resetting the shared lagalag_test database concurrently. You may run PHP lint and node syntax checks.
+
+Allowed application edits ONLY:
+- create includes/message_replies.php
+- extend includes/email_templates.php with build_message_reply_email(array $message, string $subject, string $body): array returning subject/html/text
+- create database/message-replies.php with upgrade_message_replies_schema(mysqli $db): bool returning true only when table created
+- extend database/lagalag.sql with message_replies schema AFTER messages
+- extend database/upgrade.php to use the idempotent helper
+- extend admin/messages.php for reply POST handling, modal composer, thread history and truthful delivery feedback
+- append narrowly scoped CSS in admin/assets/admin.css
+- only if necessary, extend admin/assets/admin.js with small composer behavior; reuse existing shared modal handling
+- update README.md with concise reply UI and upgrade instructions, preserving all existing sections
+Do not alter mailer.php, config/mail.php, unrelated tabs, uploads, user data, or any private configuration. Never read private config/mail.php or real mail outboxes. Do not execute database/upgrade.php or send any live mail. No dependencies or schema refactors.
+
+Service API contracts in includes/message_replies.php:
+- message_reply_errors(array $in): array of field errors; subject 1-160 Unicode chars with no CR/LF/NUL or other controls; body 1-5000 chars. Handle array/tampered fields using input_str, preserve escaped multiline plain text.
+- list_message_replies(int $messageId): array ordered oldest first by id, isolated per inquiry.
+- send_message_reply(int $messageId, int $adminId, array $in): array with errors, status, and reply_id when a row exists. Input keys subject, body, request_token. A 64 lowercase hex request token is required.
+- Validate message, admin, actual stored recipient and fields before side effects. Ignore submitted to/email/from; use saved message email and configured resort mail account. Validate recipient before reserving. No mail for invalid input.
+- Reserve a row before mail, unique request_token across table; persist recipient_email, admin_name, subject and body snapshots. Status sending initially. Never hold a transaction/row lock during SMTP. Catch race on duplicate token and re-read existing row. Match message/admin/subject/body before treating duplicate as replay; reject rebinding token to another payload/admin/inquiry. Replays must never resend, including failed or sending records.
+- Use existing send_mail, build_message_reply_email and mail_is_configured. Set sent only after successful SMTP transport, with sent_at populated. Demo outbox success sets demo, sent_at remains null. Failure sets failed, errors nonempty, sent_at null, with safe generic operator error. A fresh token permits explicit retry. A database status update problem after possible delivery must never lead to automatic resend of that token. No schema migrations at application request time.
+
+Table message_replies: unsigned id PK, message_id FK ON DELETE CASCADE, admin_id nullable FK ON DELETE SET NULL, admin_name varchar100, recipient_email varchar150, subject varchar160, body TEXT, unique request_token CHAR64, status enum sending/sent/failed/demo default sending, created_at default CURRENT_TIMESTAMP, sent_at nullable DATETIME; index message_id/id as appropriate. Use InnoDB/utf8mb4 like existing tables. The migration helper must be additive/idempotent and reuse the same table definition from lagalag.sql to avoid schema drift. Existing upgrade.php is CLI-only and updates the live lagalag database; edit it but DO NOT execute it.
+
+Email builder: reuse existing email_layout for matching branded table-based inline HTML and full plain text. Include greeting, exact admin reply, safely escaped original guest inquiry for context, appropriate resort signature/footer. Every dynamic value HTML-escaped, line breaks readable, no external assets or fabricated booking details. No use of HTTP_HOST. Subject returned as requested for valid input; sanitize builder header defensively.
+
+UI: preserve the entire current inbox/search/filter/avatar/copy/read/delete experience. Replace external-app-only footer CTA with Reply by email that opens #message-reply-modal via shared data-modal-open and GET messages.php?id=ID&reply=1 fallback. Modal under .content-wrap, role dialog and accessible heading. Show recipient from saved message read-only, no editable to/email input. Form method POST action messages.php, hidden action=reply/id/csrf/request_token. Labeled subject input name subject (maxlength160), textarea name body (maxlength5000). Errors use err-reply-subject / err-reply-body / general reply error and aria-invalid/description as needed. Use green Send reply and Cancel controls, shared close/focus behavior. No external email app required. Show simple send-from copy; do not expose credentials.
+
+Successful demo or sent replies PRG redirect exactly messages.php?id=ID. Sent feedback must say sent via email; demo feedback must clearly say saved in demo outbox and no email delivery. Rendering reply history shows escaped body, subject, admin name, timestamp and statuses Sent by email / Demo (not emailed) / Could not send / Sending (as appropriate). Do not display demo as Sent. Do not clear/redirect on validation or transport failure; keep the draft inside OPEN composer. On failed transport, issue a fresh request_token for an explicit retry; replaying the old failed token never resends. Missing IDs handle gracefully.
+
+Do not use data-confirm on the reply form: the existing generic confirmation modal is for Delete and has a destructive button. Sending is the explicit Send reply action. Update message-delete warning to mention reply history if appropriate. Small, responsive, cohesive styling only. Preserve existing Gallery/Accommodations/Reports modals and settings/dashboard enhancements.
+
+Finish with a concise file/behavior report plus lint evidence. Parent handles full tests, migration application, browser QA and any review fixes.

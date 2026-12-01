@@ -20,7 +20,7 @@ function public_header(string $title, string $active, string $extraHead = ''): v
 
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title><?= h($title) ?> - Lagalag Mountain Resort</title>
   <link rel="icon" type="image/svg+xml" href="../images/logo-mark.svg">
   <link rel="stylesheet" href="../assets/site.css">
@@ -64,7 +64,7 @@ function public_header(string $title, string $active, string $extraHead = ''): v
   <?= $extraHead ?>
 </head>
 
-<body class="bg-[#faf8f2] text-gray-700 leading-relaxed overflow-x-hidden pb-20 md:pb-0 selection:bg-emerald-100 selection:text-emerald-950 [&_:focus-visible]:outline [&_:focus-visible]:outline-2 [&_:focus-visible]:outline-offset-4 [&_:focus-visible]:outline-emerald-600 [&_input]:min-h-[48px] [&_input]:rounded-xl [&_textarea]:rounded-xl">
+<body class="bg-[#faf8f2] text-gray-700 leading-relaxed overflow-x-hidden pb-[calc(4.5rem+env(safe-area-inset-bottom))] md:pb-0 selection:bg-emerald-100 selection:text-emerald-950 [&_:focus-visible]:outline [&_:focus-visible]:outline-2 [&_:focus-visible]:outline-offset-4 [&_:focus-visible]:outline-emerald-600 [&_input]:min-h-[48px] [&_input]:rounded-xl [&_textarea]:rounded-xl">
 
   <header class="sticky top-0 z-50 bg-emerald-800/95 backdrop-blur-md shadow-sm shadow-emerald-900/20 transition-all duration-300 [&_:focus-visible]:!outline-white" id="main-header">
     <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
@@ -158,14 +158,24 @@ function public_footer(): void
     </div>
   </footer>
 
-  <?php if (!in_array(basename((string) ($_SERVER['SCRIPT_NAME'] ?? '')), ['book.php', 'my-bookings.php', 'status.php'], true)): // pages that already lead the booking ?>
-  <a href="book.php" class="md:hidden fixed bottom-4 left-4 right-20 z-40 flex items-center justify-center gap-2 min-h-[48px] bg-emerald-700 text-white rounded-full font-bold uppercase tracking-wider text-sm shadow-lg shadow-emerald-900/30 active:scale-95 transition-transform">
-    <i class="fas fa-calendar-check" aria-hidden="true"></i> Reserve
-  </a>
+  <?php $reserveBar = !in_array(basename((string) ($_SERVER['SCRIPT_NAME'] ?? '')), ['book.php', 'my-bookings.php', 'status.php'], true); // pages that already lead the booking ?>
+  <?php if ($reserveBar): ?>
+  <!-- Phone reserve bar: full width, clear of the iPhone home bar -->
+  <div id="reserve-bar" class="md:hidden fixed inset-x-0 bottom-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200 shadow-[0_-8px_24px_-12px_rgba(6,78,59,0.3)] pb-[env(safe-area-inset-bottom)]">
+    <div class="flex items-center gap-3 px-4 py-3">
+      <div class="hidden min-[360px]:block min-w-0 flex-1 leading-tight">
+        <p class="text-sm font-bold text-slate-900 truncate">Rooms &amp; cottages</p>
+        <p class="text-xs text-slate-500 truncate">Book in 3 quick steps</p>
+      </div>
+      <a href="book.php" class="inline-flex flex-1 min-[360px]:flex-none items-center justify-center gap-2 min-h-[48px] px-6 rounded-full bg-emerald-700 text-white text-sm font-bold shadow-md shadow-emerald-900/20 hover:bg-emerald-800 active:scale-95 transition">
+        <i class="fas fa-calendar-check" aria-hidden="true"></i> Reserve now
+      </a>
+    </div>
+  </div>
   <?php endif; ?>
 
   <button id="backToTop" aria-label="Back to top"
-    class="fixed bottom-4 right-4 md:bottom-6 md:right-6 z-50 w-12 h-12 rounded-full bg-emerald-700 text-white shadow-lg shadow-emerald-900/30 flex items-center justify-center cursor-pointer border border-emerald-600/50">
+    class="fixed right-4 <?= $reserveBar ? 'bottom-[calc(5.5rem+env(safe-area-inset-bottom))]' : 'bottom-[calc(1rem+env(safe-area-inset-bottom))]' ?> md:bottom-6 md:right-6 z-50 w-12 h-12 rounded-full bg-emerald-700 text-white shadow-lg shadow-emerald-900/30 flex items-center justify-center cursor-pointer border border-emerald-600/50">
     <i class="fas fa-chevron-up" aria-hidden="true"></i>
   </button>
 

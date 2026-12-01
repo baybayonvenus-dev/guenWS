@@ -3,7 +3,7 @@
 
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Lagalag Mountain Resort</title>
   <link rel="icon" type="image/svg+xml" href="images/logo-mark.svg">
 
@@ -88,7 +88,7 @@
   </style>
 </head>
 
-<body class="bg-white overflow-x-hidden pb-20 md:pb-0">
+<body class="bg-white overflow-x-hidden pb-[calc(4.5rem+env(safe-area-inset-bottom))] md:pb-0">
 
 
   <header
@@ -185,7 +185,7 @@
   </header>
 
   <!-- Hero: crossfading photos with a slow zoom, staggered headline -->
-  <section class="hero relative h-[100svh] min-h-[620px] flex items-center text-white overflow-hidden" aria-label="Welcome">
+  <section class="hero relative h-[calc(100svh-4rem)] min-h-[560px] flex items-center text-white overflow-hidden" aria-label="Welcome">
     <div class="hero-slides absolute inset-0" aria-hidden="true">
       <div class="hero-slide is-active" style="background-image:url('images/webbr.webp')"></div>
       <div class="hero-slide" style="background-image:url('images/page-home.webp')" data-caption="Sunrise photo: AI illustration"></div>
@@ -194,24 +194,24 @@
     <div class="absolute inset-0 bg-gradient-to-r from-emerald-950/85 via-emerald-950/45 to-transparent"></div>
     <div class="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-emerald-950/70 to-transparent"></div>
 
-    <div class="relative z-10 max-w-7xl mx-auto w-full px-6 lg:px-10">
-      <p class="hero-in inline-flex items-center gap-2 rounded-full bg-white/10 border border-white/20 backdrop-blur px-4 py-2 text-xs font-bold uppercase tracking-[0.3em] text-emerald-200" style="--d:.1s">
-        <span class="w-2 h-2 rounded-full bg-emerald-300 animate-pulse"></span>A sanctuary in Hamtic, Antique
+    <div class="relative z-10 max-w-7xl mx-auto w-full px-5 sm:px-6 lg:px-10">
+      <p class="hero-in inline-flex items-center gap-2 rounded-full bg-white/10 border border-white/20 backdrop-blur px-3 sm:px-4 py-2 text-[10px] sm:text-xs font-bold uppercase tracking-[0.16em] sm:tracking-[0.3em] text-emerald-200" style="--d:.1s">
+        <span class="w-2 h-2 shrink-0 rounded-full bg-emerald-300 animate-pulse"></span>A sanctuary in Hamtic, Antique
       </p>
-      <h1 class="serif mt-6 text-5xl sm:text-6xl lg:text-8xl font-bold leading-[1.02] max-w-4xl">
+      <h1 class="serif mt-5 sm:mt-6 text-[length:clamp(2.25rem,11.5vw,3.75rem)] lg:text-8xl font-bold leading-[1.05] max-w-4xl">
         <span class="hero-in block" style="--d:.25s">Wake up above</span>
         <span class="hero-in block text-transparent bg-clip-text bg-gradient-to-r from-emerald-200 via-teal-200 to-amber-100" style="--d:.45s">the clouds.</span>
       </h1>
-      <p class="hero-in mt-6 max-w-xl text-lg text-emerald-50/90 leading-relaxed" style="--d:.65s">Cool mountain air, spring-fed pools and the famous sea of clouds at Lagalag Mountain Resort. Book a room or cottage in three quick steps.</p>
-      <div class="hero-in mt-9 flex flex-wrap gap-4" style="--d:.85s">
-        <a href="html/book.php" class="btn-shine inline-flex items-center gap-2 min-h-[56px] px-8 rounded-full bg-emerald-500 text-emerald-950 font-extrabold shadow-xl shadow-emerald-900/40 hover:bg-emerald-400 transition">
+      <p class="hero-in mt-5 sm:mt-6 max-w-xl text-base sm:text-lg text-emerald-50/90 leading-relaxed" style="--d:.65s">Cool mountain air, spring-fed pools and the famous sea of clouds at Lagalag Mountain Resort. Book a room or cottage in three quick steps.</p>
+      <div class="hero-in mt-8 sm:mt-9 flex flex-col sm:flex-row gap-3 sm:gap-4" style="--d:.85s">
+        <a href="html/book.php" class="btn-shine inline-flex items-center justify-center gap-2 min-h-[52px] sm:min-h-[56px] px-8 rounded-full bg-emerald-500 text-emerald-950 font-extrabold shadow-xl shadow-emerald-900/40 hover:bg-emerald-400 transition">
           <i class="fas fa-calendar-check" aria-hidden="true"></i> Book your stay
         </a>
-        <a href="#activities" class="inline-flex items-center gap-2 min-h-[56px] px-8 rounded-full border-2 border-white/40 font-bold hover:bg-white/10 transition">
+        <a href="#activities" class="inline-flex items-center justify-center gap-2 min-h-[52px] sm:min-h-[56px] px-8 rounded-full border-2 border-white/40 font-bold hover:bg-white/10 transition">
           Explore the resort <i class="fas fa-arrow-down text-sm" aria-hidden="true"></i>
         </a>
       </div>
-      <div class="hero-in mt-12 flex items-center gap-4" style="--d:1.05s">
+      <div class="hero-in mt-8 sm:mt-12 flex items-center gap-4" style="--d:1.05s">
         <div class="flex gap-2" role="tablist" aria-label="Hero photos">
           <button type="button" class="hero-dot is-active" aria-label="Photo 1" data-slide="0"></button>
           <button type="button" class="hero-dot" aria-label="Photo 2" data-slide="1"></button>
@@ -500,8 +500,8 @@
             </li>
             <li>
               <a href="mailto:info@lagalagresort.com"
-                class="text-slate-400 hover:text-emerald-400 transition-colors duration-200 inline-flex items-center justify-center md:justify-end gap-2 group">
-                <svg class="w-3.5 h-3.5 text-emerald-500/60 group-hover:text-emerald-400 transition-colors" fill="none"
+                class="text-slate-400 hover:text-emerald-400 transition-colors duration-200 inline-flex max-w-full break-all items-center justify-center md:justify-end gap-2 group">
+                <svg class="w-3.5 h-3.5 shrink-0 text-emerald-500/60 group-hover:text-emerald-400 transition-colors" fill="none"
                   stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                     d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
@@ -541,11 +541,23 @@
   </footer>
 
 
-  <a href="html/book.php" class="md:hidden fixed bottom-4 left-4 right-20 z-40 flex items-center justify-center gap-2 min-h-[48px] bg-emerald-700 text-white rounded-full font-bold uppercase tracking-wider text-sm shadow-lg shadow-emerald-900/30">Reserve</a>
+  <!-- Phone reserve bar: full width, clear of the iPhone home bar, hidden while the hero's own Book button shows -->
+  <div id="reserve-bar" class="translate-y-full md:hidden fixed inset-x-0 bottom-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200 shadow-[0_-8px_24px_-12px_rgba(6,78,59,0.3)] pb-[env(safe-area-inset-bottom)] transition-transform duration-300">
+    <div class="flex items-center gap-3 px-4 py-3">
+      <div class="hidden min-[360px]:block min-w-0 flex-1 leading-tight">
+        <p class="text-sm font-bold text-slate-900 truncate">Rooms &amp; cottages</p>
+        <p class="text-xs text-slate-500 truncate">Book in 3 quick steps</p>
+      </div>
+      <a href="html/book.php" class="inline-flex flex-1 min-[360px]:flex-none items-center justify-center gap-2 min-h-[48px] px-6 rounded-full bg-emerald-700 text-white text-sm font-bold shadow-md shadow-emerald-900/20 hover:bg-emerald-800 active:scale-95 transition">
+        <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
+        Reserve now
+      </a>
+    </div>
+  </div>
 
 
   <button id="backToTop" aria-label="Back to top"
-    class="fixed bottom-6 right-6 z-50 w-12 h-12 rounded-full bg-emerald-700 text-white shadow-lg shadow-emerald-900/30 flex items-center justify-center cursor-pointer border border-emerald-600/50 backdrop-blur-sm">
+    class="fixed right-4 bottom-[calc(5.5rem+env(safe-area-inset-bottom))] md:bottom-6 md:right-6 z-50 w-12 h-12 rounded-full bg-emerald-700 text-white shadow-lg shadow-emerald-900/30 flex items-center justify-center cursor-pointer border border-emerald-600/50 backdrop-blur-sm">
     <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
       stroke-linejoin="round" viewBox="0 0 24 24">
       <path d="M18 15l-6-6-6 6" />
@@ -637,6 +649,18 @@
     }
 
     window.addEventListener('scroll', toggleBackToTop);
+
+    const reserveBar = document.getElementById('reserve-bar');
+    const heroSection = document.querySelector('.hero');
+    if (reserveBar && heroSection && 'IntersectionObserver' in window) {
+      new IntersectionObserver(([entry]) => {
+        const overHero = entry.intersectionRatio > 0.3;
+        reserveBar.classList.toggle('translate-y-full', overHero);
+        reserveBar.inert = overHero;
+      }, { threshold: [0, 0.3, 1] }).observe(heroSection);
+    } else if (reserveBar) {
+      reserveBar.classList.remove('translate-y-full');
+    }
 
     backToTopBtn.addEventListener('click', () => {
       window.scrollTo({

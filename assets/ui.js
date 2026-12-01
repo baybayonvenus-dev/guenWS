@@ -49,6 +49,8 @@
       });
     });
 
+    // The admin panel has its own styled confirm dialog (admin/assets/admin.js); leave its forms to it.
+    if (document.getElementById('adm-confirm-modal')) return;
     document.querySelectorAll('form[data-confirm]').forEach(function (form) {
       form.addEventListener('submit', function (event) {
         if (form.getAttribute('data-confirmed') === '1') return;

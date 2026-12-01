@@ -98,7 +98,7 @@ function reservation_by_token(string $token): ?array
 
 function find_reservation(int $id): ?array
 {
-    return db_one('SELECT r.*, u.name AS unit_name, u.type AS unit_type, ' . CONFLICT_ID_SQL . ' AS conflict_id
+    return db_one('SELECT r.*, u.name AS unit_name, u.type AS unit_type, u.photo AS unit_photo, u.capacity AS unit_capacity, ' . CONFLICT_ID_SQL . ' AS conflict_id
         FROM reservations r JOIN units u ON u.id = r.unit_id WHERE r.id = ?', 'i', [$id]);
 }
 

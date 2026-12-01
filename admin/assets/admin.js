@@ -246,6 +246,32 @@
       return;
     }
 
+    // Pages without the confirm modal ask with a SweetAlert dialog (assets/vendor), keeping the clicked button
+    // so its name/value (for example action=approve) is still sent. window.confirm stays as the last fallback.
+    if (window.Swal) {
+      e.preventDefault();
+      const submitter = e.submitter instanceof HTMLButtonElement ? e.submitter : null;
+      const danger = submitter?.classList.contains('adm-btn-warn') || /delete|decline|remove/i.test(message);
+      window.Swal.fire({
+        title: submitter?.dataset?.confirmTitle || form.dataset.confirmTitle || (danger ? 'Are you sure?' : 'Please confirm'),
+        text: message,
+        icon: danger ? 'warning' : 'question',
+        iconColor: danger ? '#b45309' : '#047857',
+        showCancelButton: true,
+        confirmButtonText: submitter ? submitter.textContent.trim() : 'Yes',
+        cancelButtonText: 'Cancel',
+        confirmButtonColor: danger ? '#b45309' : '#047857',
+        reverseButtons: true,
+        focusCancel: true,
+        customClass: { popup: 'lg-swal-dialog' }
+      }).then(result => {
+        if (!result.isConfirmed) return;
+        form.dataset.confirmed = '1';
+        if (form.requestSubmit) form.requestSubmit(submitter || undefined); else form.submit();
+      });
+      return;
+    }
+
     if (!window.confirm(message)) {
       e.preventDefault();
     }

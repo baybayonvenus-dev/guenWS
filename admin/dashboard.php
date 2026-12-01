@@ -101,6 +101,7 @@ admin_page_start('Dashboard', 'dashboard', $admin);
       <?php endif; ?>
     </section>
 
+    <div class="adm-dash-side">
     <section class="panel-card">
       <header class="panel-head">
         <h2><i class="fas fa-hourglass-half" aria-hidden="true"></i> Newest requests</h2>
@@ -121,6 +122,36 @@ admin_page_start('Dashboard', 'dashboard', $admin);
       </div>
       <?php endif; ?>
     </section>
+
+    <?php
+    // This month's requests by status (stays starting this month), from the same counts as the chart below.
+    $thisMonth = array_values(array_filter($months, static fn(array $m): bool => $m['month'] === date('Y-m')))[0]
+        ?? ['pending' => 0, 'confirmed' => 0, 'declined' => 0];
+    $monthTotal = $thisMonth['pending'] + $thisMonth['confirmed'] + $thisMonth['declined'];
+    ?>
+    <section class="panel-card adm-month-card">
+      <header class="panel-head">
+        <h2><i class="fas fa-chart-pie" aria-hidden="true"></i> <?= h(date('F')) ?> at a glance</h2>
+        <span class="adm-month-total"><?= $monthTotal ?> request<?= $monthTotal === 1 ? '' : 's' ?></span>
+      </header>
+      <ul class="adm-month-list">
+        <?php foreach ([['confirmed', 'Confirmed', 'fa-circle-check'], ['pending', 'Pending', 'fa-hourglass-half'], ['declined', 'Declined', 'fa-circle-xmark']] as [$key, $label, $icon]):
+            $share = $monthTotal > 0 ? (int) round($thisMonth[$key] / $monthTotal * 100) : 0; ?>
+        <li class="is-<?= $key ?>">
+          <div class="adm-month-row">
+            <span><i class="fas <?= $icon ?>" aria-hidden="true"></i><?= $label ?></span>
+            <strong class="adm-count-tabular"><?= (int) $thisMonth[$key] ?></strong>
+          </div>
+          <div class="adm-month-bar" role="img" aria-label="<?= $share ?>% <?= strtolower($label) ?>"><span style="width: <?= $share ?>%"></span></div>
+        </li>
+        <?php endforeach; ?>
+      </ul>
+      <div class="adm-month-foot">
+        <span><i class="fas fa-wallet" aria-hidden="true"></i> <?= h(money($revenue)) ?> confirmed</span>
+        <a class="adm-inline-link" href="reports.php">Full report <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+      </div>
+    </section>
+    </div>
   </div>
 
   <div class="adm-dash-row3">

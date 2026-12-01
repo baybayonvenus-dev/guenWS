@@ -39,6 +39,15 @@ function admin_page_start(string $title, string $active, array $admin): void
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link rel="stylesheet" href="assets/admin.css">
   <link rel="stylesheet" href="../assets/notifications.css">
+  <script src="../assets/vendor/sweetalert2.all.min.js" defer></script>
+  <script src="../assets/ui.js" defer></script>
+  <style>
+    .lg-swal-toast { font-family: 'Plus Jakarta Sans', 'Inter', sans-serif !important; border-radius: 14px !important; box-shadow: 0 18px 40px -12px rgba(6, 78, 59, .35) !important; }
+    .lg-swal-toast .swal2-title { font-size: 14px !important; font-weight: 600 !important; color: #064e3b !important; }
+    .lg-swal-toast .swal2-timer-progress-bar { background: #10b981 !important; }
+    .lg-swal-dialog { font-family: 'Plus Jakarta Sans', 'Inter', sans-serif !important; border-radius: 20px !important; }
+    .lg-swal-dialog .swal2-confirm, .lg-swal-dialog .swal2-cancel { border-radius: 12px !important; padding: 10px 22px !important; font-weight: 700 !important; }
+  </style>
 </head>
 <body class="admin-app-page">
   <div class="app-shell">
@@ -94,7 +103,7 @@ function admin_page_start(string $title, string $active, array $admin): void
       </header>
       <section class="content-wrap">
         <?php if ($flash !== null): $ok = $flash['type'] === 'success'; ?>
-        <div class="alert <?= $ok ? 'alert-success' : 'alert-error' ?>" role="<?= $ok ? 'status' : 'alert' ?>">
+        <div class="alert <?= $ok ? 'alert-success' : 'alert-error' ?>" role="<?= $ok ? 'status' : 'alert' ?>" data-flash="<?= $ok ? 'success' : 'error' ?>" data-msg="<?= h($flash['msg']) ?>">
           <i class="fas <?= $ok ? 'fa-circle-check' : 'fa-circle-exclamation' ?>" aria-hidden="true"></i>
           <span><?= h($flash['msg']) ?></span>
         </div>

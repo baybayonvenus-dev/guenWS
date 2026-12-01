@@ -4252,3 +4252,139 @@ body.adm-modal-open {
     justify-content: space-between;
   }
 }
+
+/* ==========================================================================
+   Reservation detail (admin/reservation.php): photo hero, guest card, timeline, ledger
+   ========================================================================== */
+.admin-app-page .content-wrap .adm-rd-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  padding: 0;
+  overflow: hidden;
+}
+.admin-app-page .content-wrap .adm-rd-photo { position: relative; aspect-ratio: 16 / 9; background: var(--cw-brand-soft); }
+.admin-app-page .content-wrap .adm-rd-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.admin-app-page .content-wrap .adm-rd-hero-body { padding: 20px; display: grid; gap: 14px; align-content: center; min-width: 0; }
+.admin-app-page .content-wrap .adm-rd-hero-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.admin-app-page .content-wrap .adm-rd-kicker { margin: 0; font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--cw-ink-3); }
+.admin-app-page .content-wrap .adm-rd-title { margin: 0; font-size: clamp(22px, 3vw, 30px); font-weight: 800; letter-spacing: -.02em; color: var(--cw-ink); }
+.admin-app-page .content-wrap .adm-rd-stay { display: flex; flex-wrap: wrap; align-items: stretch; gap: 10px; }
+.admin-app-page .content-wrap .adm-rd-date {
+  display: grid; gap: 2px; min-width: 132px; padding: 12px 16px;
+  border: 1px solid var(--cw-border); border-radius: 12px; background: var(--cw-surface-alt);
+}
+.admin-app-page .content-wrap .adm-rd-date span { font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--cw-ink-3); }
+.admin-app-page .content-wrap .adm-rd-date strong { font-size: 17px; color: var(--cw-ink); }
+.admin-app-page .content-wrap .adm-rd-date small { font-size: 12px; color: var(--cw-ink-3); }
+.admin-app-page .content-wrap .adm-rd-arrow { display: grid; place-items: center; color: var(--cw-brand); font-size: 18px; }
+.admin-app-page .content-wrap .adm-rd-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.admin-app-page .content-wrap .adm-rd-chips li {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 14px;
+  border-radius: 999px; background: var(--cw-brand-soft); color: var(--cw-brand-strong); font-size: 13px; font-weight: 700;
+}
+.admin-app-page .content-wrap .adm-rd-chips .adm-rd-chip-strong { background: var(--cw-brand); color: #fff; }
+
+.admin-app-page .content-wrap .adm-rd-guest { display: flex; align-items: center; gap: 14px; padding-bottom: 16px; border-bottom: 1px solid var(--cw-border); }
+.admin-app-page .content-wrap .adm-rd-avatar {
+  width: 52px; height: 52px; flex-shrink: 0; display: grid; place-items: center; border-radius: 999px;
+  background: var(--cw-brand); color: #fff; font-weight: 800; font-size: 18px;
+}
+.admin-app-page .content-wrap .adm-rd-guest-copy { min-width: 0; flex: 1; }
+.admin-app-page .content-wrap .adm-rd-guest-copy h2 { margin: 0; font-size: 18px; font-weight: 800; color: var(--cw-ink); overflow-wrap: anywhere; }
+.admin-app-page .content-wrap .adm-rd-guest-copy p { margin: 2px 0 0; font-size: 13px; color: var(--cw-brand-strong); font-weight: 600; }
+.admin-app-page .content-wrap .adm-rd-quick { display: flex; gap: 8px; }
+.admin-app-page .content-wrap .adm-rd-icon-btn {
+  width: 44px; height: 44px; display: grid; place-items: center; border-radius: 12px;
+  border: 1px solid var(--cw-border); background: var(--cw-surface); color: var(--cw-brand); text-decoration: none;
+}
+.admin-app-page .content-wrap .adm-rd-icon-btn:hover { background: var(--cw-brand-soft); border-color: var(--cw-brand); }
+
+.admin-app-page .content-wrap .adm-rd-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 10px; margin: 16px 0 0; }
+.admin-app-page .content-wrap .adm-rd-tiles > div {
+  display: grid; grid-template-columns: 40px minmax(0, 1fr); column-gap: 12px; align-items: center;
+  padding: 12px; border: 1px solid var(--cw-border); border-radius: 12px; background: var(--cw-surface-hover);
+}
+.admin-app-page .content-wrap .adm-rd-tile-icon {
+  grid-row: span 2; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 10px;
+  background: var(--cw-surface); color: var(--cw-brand); box-shadow: var(--cw-shadow-sm);
+}
+.admin-app-page .content-wrap .adm-rd-tiles dt { font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--cw-ink-3); }
+.admin-app-page .content-wrap .adm-rd-tiles dd { margin: 0; font-weight: 700; color: var(--cw-ink); overflow-wrap: anywhere; }
+
+.admin-app-page .content-wrap .adm-rd-block { margin-top: 18px; }
+.admin-app-page .content-wrap .adm-rd-block h3 { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; font-size: 12px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--cw-ink-3); }
+.admin-app-page .content-wrap .adm-rd-block h3 i { color: var(--cw-brand); }
+.admin-app-page .content-wrap .adm-rd-block .adm-detail-note { margin: 0; }
+
+.admin-app-page .content-wrap .adm-rd-timeline { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+.admin-app-page .content-wrap .adm-rd-timeline li { position: relative; display: flex; gap: 12px; padding-bottom: 16px; }
+.admin-app-page .content-wrap .adm-rd-timeline li:last-child { padding-bottom: 0; }
+.admin-app-page .content-wrap .adm-rd-timeline li:not(:last-child)::after {
+  content: ""; position: absolute; left: 17px; top: 38px; bottom: 2px; width: 2px; background: var(--cw-border);
+}
+.admin-app-page .content-wrap .adm-rd-timeline li > span {
+  width: 36px; height: 36px; flex-shrink: 0; display: grid; place-items: center; border-radius: 999px; font-size: 14px;
+  background: var(--cw-surface-alt); color: var(--cw-ink-3); border: 2px dashed var(--cw-border-strong);
+}
+.admin-app-page .content-wrap .adm-rd-timeline li.is-done > span { background: var(--cw-brand); color: #fff; border: 0; }
+.admin-app-page .content-wrap .adm-rd-timeline li.is-declined > span { background: #dc2626; color: #fff; border: 0; }
+.admin-app-page .content-wrap .adm-rd-timeline li.is-waiting > span { background: #fef3c7; color: #92400e; border-color: #f59e0b; }
+.admin-app-page .content-wrap .adm-rd-timeline strong { display: block; color: var(--cw-ink); font-size: 14px; }
+.admin-app-page .content-wrap .adm-rd-timeline small { color: var(--cw-ink-3); font-size: 12px; }
+
+.admin-app-page .content-wrap .adm-rd-ledger { list-style: none; margin: 0 0 18px; padding: 0; border: 1px solid var(--cw-border); border-radius: 12px; overflow: hidden; }
+.admin-app-page .content-wrap .adm-rd-ledger li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px; border-bottom: 1px solid var(--cw-border); color: var(--cw-ink-2); }
+.admin-app-page .content-wrap .adm-rd-ledger li span { display: inline-flex; align-items: center; gap: 10px; min-width: 0; }
+.admin-app-page .content-wrap .adm-rd-ledger li span i { color: var(--cw-brand); width: 16px; text-align: center; }
+.admin-app-page .content-wrap .adm-rd-ledger .adm-rd-ledger-total { border-bottom: 0; background: var(--cw-brand); color: #fff; }
+.admin-app-page .content-wrap .adm-rd-ledger .adm-rd-ledger-total span { font-weight: 800; }
+.admin-app-page .content-wrap .adm-rd-ledger .adm-rd-ledger-total strong { font-size: 22px; letter-spacing: -.01em; }
+
+.admin-app-page .content-wrap .adm-rd-decide { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 10px; }
+.admin-app-page .content-wrap .adm-rd-decide .btn-solid,
+.admin-app-page .content-wrap .adm-rd-decide .btn-outline { min-height: 50px; justify-content: center; width: 100%; font-size: 15px; }
+.admin-app-page .content-wrap .adm-rd-decided {
+  display: flex; align-items: center; gap: 10px; margin: 0; padding: 14px 16px; border-radius: 12px;
+  background: var(--cw-brand-soft); color: var(--cw-brand-strong); font-weight: 700;
+}
+
+@media (min-width: 900px) {
+  .admin-app-page .content-wrap .adm-rd-hero { grid-template-columns: minmax(260px, 340px) minmax(0, 1fr); }
+  .admin-app-page .content-wrap .adm-rd-photo { aspect-ratio: auto; min-height: 220px; }
+  .admin-app-page .content-wrap .adm-rd-hero-body { padding: 24px 28px; }
+}
+@media (max-width: 420px) {
+  .admin-app-page .content-wrap .adm-rd-date { min-width: 0; flex: 1; }
+  .admin-app-page .content-wrap .adm-rd-arrow { display: none; }
+  .admin-app-page .content-wrap .adm-rd-decide { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Dashboard: the availability board gets the full width, and the cards below sit in rows of equal height,
+   so no blank gap opens under "Newest requests" whatever the number of requests. */
+.adm-dash-main { grid-template-columns: minmax(0, 1fr); }
+.adm-dash-main, .adm-dash-row3 { align-items: stretch; }
+.adm-dash-side { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; align-items: stretch; min-width: 0; }
+@media (max-width: 760px) { .adm-dash-side { grid-template-columns: minmax(0, 1fr); } }
+.admin-app-page .content-wrap .adm-month-card { display: flex; flex-direction: column; }
+.admin-app-page .content-wrap .adm-month-total {
+  display: inline-flex; align-items: center; min-height: 32px; padding: 0 12px; border-radius: 999px;
+  background: var(--cw-brand-soft); color: var(--cw-brand-strong); font-size: 13px; font-weight: 700; white-space: nowrap;
+}
+.admin-app-page .content-wrap .adm-month-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.admin-app-page .content-wrap .adm-month-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 6px; }
+.admin-app-page .content-wrap .adm-month-row span { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; color: var(--cw-ink-2); }
+.admin-app-page .content-wrap .adm-month-row strong { font-size: 18px; color: var(--cw-ink); }
+.admin-app-page .content-wrap .adm-month-bar { height: 8px; border-radius: 999px; background: var(--cw-surface-alt); overflow: hidden; }
+.admin-app-page .content-wrap .adm-month-bar span { display: block; height: 100%; border-radius: 999px; transition: width .4s ease; }
+.admin-app-page .content-wrap .adm-month-list .is-confirmed i { color: var(--cw-brand); }
+.admin-app-page .content-wrap .adm-month-list .is-confirmed .adm-month-bar span { background: var(--cw-brand); }
+.admin-app-page .content-wrap .adm-month-list .is-pending i { color: #d97706; }
+.admin-app-page .content-wrap .adm-month-list .is-pending .adm-month-bar span { background: #f59e0b; }
+.admin-app-page .content-wrap .adm-month-list .is-declined i { color: #dc2626; }
+.admin-app-page .content-wrap .adm-month-list .is-declined .adm-month-bar span { background: #ef4444; }
+.admin-app-page .content-wrap .adm-month-foot {
+  margin-top: auto; padding-top: 16px; border-top: 1px solid var(--cw-border);
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; font-size: 13px; color: var(--cw-ink-2); font-weight: 600;
+}
+.admin-app-page .content-wrap .adm-month-list + .adm-month-foot { margin-top: auto; }
+.admin-app-page .content-wrap .adm-month-card .adm-month-list { margin-bottom: 16px; }

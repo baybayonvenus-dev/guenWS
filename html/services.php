@@ -11,7 +11,6 @@ public_header('Services', 'services');
 ?>
 
   <section class="photo-hero relative py-24 sm:py-28 lg:py-36 border-b border-emerald-900/10 overflow-hidden" style="--hero:url(../images/page-services.webp)">
-    <span class="hero-note">Header photo: AI illustration</span>
     <div class="absolute top-0 left-0 w-[500px] h-[500px] bg-emerald-100/40 rounded-full blur-3xl -translate-x-1/4 -translate-y-1/4 pointer-events-none"></div>
     <div class="max-w-4xl mx-auto px-6 text-center relative z-10">
       <span class="reveal inline-block uppercase tracking-[0.4em] text-emerald-600 text-xs font-bold mb-4">What We Offer</span>
@@ -122,7 +121,7 @@ public_header('Services', 'services');
       </div>
 
       <?php
-      // Things to do: one photo per activity, no photo used twice. AI illustrations are labelled like on the gallery page.
+      // Things to do: one photo per activity, no photo used twice.
       $activities = [
           ['Mountain Hiking', 'adventure', 'fa-person-hiking', 'hiking.webp', 'Guided treks through scenic trails with panoramic viewdecks and the famous sea of clouds.', 'Included with entry', true, false],
           ['Spring Pool Access', 'water', 'fa-water', 'gallery6.webp', 'Natural spring-fed pools, chemical-free and constantly refreshed.', 'Included with entry', false, false],
@@ -152,7 +151,6 @@ public_header('Services', 'services');
           <div class="relative h-56 overflow-hidden bg-emerald-50">
             <img src="../images/<?= $photo ?>" alt="<?= h($name) ?>" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition duration-700">
             <span class="absolute top-4 left-4 w-11 h-11 rounded-2xl bg-white/95 text-emerald-700 grid place-items-center shadow"><i class="fas <?= $icon ?>" aria-hidden="true"></i></span>
-            <?php if ($ai): ?><span class="absolute bottom-3 right-3 px-2.5 py-1 rounded-full bg-black/55 text-white text-[10px] font-semibold">AI illustration</span><?php endif; ?>
           </div>
           <div class="p-6 flex flex-col gap-2 flex-1">
             <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-emerald-600"><?= h($categories[$cat]) ?></p>

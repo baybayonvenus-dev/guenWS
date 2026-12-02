@@ -222,15 +222,14 @@ insert into gallery_photos (file_path, caption, subtitle, category, sort_order) 
 ('images/gallery3.webp', 'Garden Ride', 'Explore on two wheels', 'activities', 11),
 ('images/sun.webp', 'Golden Hour', 'Sunset over the valley', 'nature', 12);
 
--- Six mood photos generated with Codex (gpt-6.1-sol image generation). Labelled "AI illustration" on the page,
--- so guests never mistake them for photos of the resort's own facilities.
+-- Six mood photos generated with Codex (gpt-6.1-sol image generation).
 insert into gallery_photos (file_path, caption, subtitle, category, sort_order) values
-('images/ai-sea-of-clouds.webp', 'Sea of Clouds', 'AI illustration · dawn over the ridges', 'nature', 13),
-('images/ai-forest-trail.webp', 'Forest Trail', 'AI illustration · trekking through ferns', 'activities', 14),
-('images/ai-boodle-picnic.webp', 'Boodle Feast', 'AI illustration · bring-your-own-food picnic', 'activities', 15),
-('images/ai-starry-ridge.webp', 'Starry Ridge', 'AI illustration · night sky above the mountains', 'nature', 16),
-('images/ai-morning-dew.webp', 'Morning Dew', 'AI illustration · mist on the ferns', 'nature', 17),
-('images/ai-coffee-view.webp', 'Mountain Coffee', 'AI illustration · native brew with a view', 'nature', 18);
+('images/ai-sea-of-clouds.webp', 'Sea of Clouds', 'Dawn over the ridges', 'nature', 13),
+('images/ai-forest-trail.webp', 'Forest Trail', 'Trekking through ferns', 'activities', 14),
+('images/ai-boodle-picnic.webp', 'Boodle Feast', 'Bring-your-own-food picnic', 'activities', 15),
+('images/ai-starry-ridge.webp', 'Starry Ridge', 'Night sky above the mountains', 'nature', 16),
+('images/ai-morning-dew.webp', 'Morning Dew', 'Mist on the ferns', 'nature', 17),
+('images/ai-coffee-view.webp', 'Mountain Coffee', 'Native brew with a view', 'nature', 18);
 
 commit;
 

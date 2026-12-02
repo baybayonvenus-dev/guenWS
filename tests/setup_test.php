@@ -4,7 +4,7 @@ declare(strict_types=1);
 require __DIR__ . '/db_bootstrap.php';
 
 test('seed has 5 units', fn() => eq(5, (int) db()->query('SELECT COUNT(*) FROM units')->fetchColumn()));
-test('seed has 18 gallery photos (12 real + 6 AI)', fn() => eq(18, (int) db()->query('SELECT COUNT(*) FROM gallery_photos')->fetchColumn()));
+test('seed has 18 gallery photos (12 resort + 6 mood)', fn() => eq(18, (int) db()->query('SELECT COUNT(*) FROM gallery_photos')->fetchColumn()));
 test('entrance fees seeded', fn() => eq(
     ['entrance_adult' => '50', 'entrance_kid' => '30'],
     array_column(db()->query('SELECT name, value FROM settings ORDER BY name')->fetchAll(), 'value', 'name')

@@ -140,7 +140,6 @@ public_header('Book Your Stay', 'book');
 ?>
 
   <section class="photo-hero border-b border-emerald-900/10" style="--hero:url(../images/page-book.webp)">
-    <span class="hero-note">Header photo: AI illustration</span>
     <div class="max-w-6xl mx-auto px-5 sm:px-6 py-10 lg:py-14">
       <p class="uppercase tracking-[0.4em] text-emerald-600 text-xs font-bold mb-3">Reservations</p>
       <h1 class="serif text-4xl md:text-5xl text-gray-900 font-bold">Book Your Stay</h1>

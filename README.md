@@ -60,7 +60,7 @@ Improve image clarity, brightness, and sharpness
 **AI Tool Used:** Claude Code (planning, PHP build, tests) and Codex CLI with `gpt-6.1-sol` at extra-high reasoning (logo and six gallery illustrations)
 **Purpose:** Turn the promotional site into a working reservation system: guests send booking requests, the admin approves or declines them, and confirmed dates are blocked on the availability calendar. Codex generated the SVG logo and six mood photos for the gallery.
 **My Prompt (logo):** "Create two SVG files for Lagalag Mountain Resort (Hamtic, Antique, Philippines): a square logo mark with layered mountain ridges in emerald on a cream rounded square, and a wide logo with the same emblem plus the wordmark LAGALAG and MOUNTAIN RESORT."
-**My Prompt (photos):** see `docs/ai-photo-prompts.md`. The six generated photos are labelled "AI illustration" on the gallery page so visitors do not mistake them for photos of the resort's own facilities.
+**My Prompt (photos):** see `docs/ai-photo-prompts.md`.
 **How I Used the Output:** _(write in your own words)_
 
 ---

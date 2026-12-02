@@ -69,7 +69,14 @@ function unread_count(): int
 
 function gallery_photos(): array
 {
-    return db_all('SELECT * FROM gallery_photos ORDER BY sort_order, id');
+    // Older databases were seeded with an "AI illustration · " prefix on six subtitles; hide it on every page.
+    return array_map(function (array $p): array {
+        if (!empty($p['subtitle'])) {
+            $p['subtitle'] = preg_replace('/^AI illustration · /u', '', $p['subtitle']);
+            $p['subtitle'] = mb_strtoupper(mb_substr($p['subtitle'], 0, 1)) . mb_substr($p['subtitle'], 1);
+        }
+        return $p;
+    }, db_all('SELECT * FROM gallery_photos ORDER BY sort_order, id'));
 }
 
 function add_gallery_photo(string $path, string $caption, string $category, string $subtitle = ''): int

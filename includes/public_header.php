@@ -41,7 +41,7 @@ function public_header(string $title, string $active, string $extraHead = ''): v
     #backToTop:hover { transform: translateY(-4px) scale(1.05); box-shadow: 0 10px 25px -5px rgba(16, 185, 129, 0.4); }
     #backToTop:active { transform: translateY(0) scale(0.95); }
     @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } }
-    /* Photo page headers (Codex AI illustrations): slow zoom, dark overlay, light text */
+    /* Photo page headers: slow zoom, dark overlay, light text */
     .photo-hero { position: relative; isolation: isolate; background-color: #064e3b !important; color: #fff; overflow: hidden; }
     .photo-hero::before { content: ''; position: absolute; inset: 0; z-index: -2; background: var(--hero) center / cover no-repeat; animation: heroZoom 18s ease-out both; }
     .photo-hero::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(2, 44, 34, .55), rgba(2, 44, 34, .8)); }

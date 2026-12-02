@@ -13,7 +13,7 @@
     rel="stylesheet">
 
   <style>
-    /* Photo page headers (Codex AI illustrations): slow zoom, dark overlay, light text */
+    /* Photo page headers: slow zoom, dark overlay, light text */
     .photo-hero { position: relative; isolation: isolate; background-color: #064e3b !important; color: #fff; overflow: hidden; }
     .photo-hero::before { content: ''; position: absolute; inset: 0; z-index: -2; background: var(--hero) center / cover no-repeat; animation: heroZoom 18s ease-out both; }
     .photo-hero::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(2, 44, 34, .55), rgba(2, 44, 34, .8)); }
@@ -164,7 +164,6 @@
 
  
   <section class="photo-hero relative py-32 lg:py-40 overflow-hidden" style="--hero:url(../images/page-about.webp)">
-    <span class="hero-note">Header photo: AI illustration</span>
     <div
       class="absolute top-0 right-0 w-[600px] h-[600px] bg-emerald-100/30 rounded-full blur-3xl -translate-y-1/2 translate-x-1/4 pointer-events-none">
     </div>

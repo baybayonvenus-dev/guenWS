@@ -49,7 +49,6 @@ function public_header(string $title, string $active, string $extraHead = ''): v
     .photo-hero h1, .photo-hero h2 { color: #fff !important; }
     .photo-hero p { color: rgba(236, 253, 245, .9) !important; }
     .photo-hero .text-emerald-600, .photo-hero .text-emerald-700, .photo-hero .text-emerald-800, .photo-hero .text-gray-500 { color: #6ee7b7 !important; }
-    .photo-hero .hero-note { position: absolute; right: 16px; bottom: 10px; font-size: 11px; color: rgba(255, 255, 255, .55) !important; }
     @media (prefers-reduced-motion: reduce) { .photo-hero::before { animation: none; } }
     .lg-swal-toast { font-family: 'Inter', sans-serif !important; border-radius: 16px !important; box-shadow: 0 18px 40px -12px rgba(6, 78, 59, .35) !important; }
     .lg-swal-toast .swal2-title { font-size: 14px !important; font-weight: 600 !important; color: #064e3b !important; }

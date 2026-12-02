@@ -55,3 +55,16 @@ test('fees round trip', function () {
     save_entrance_fees(60, 35);
     eq(['entrance_adult' => 60.0, 'entrance_kid' => 35.0], entrance_fees());
 });
+test('delete declined only', function () use ($base, $today) {
+    $mk = fn(string $d1, string $d2) => (int) reservation_by_token(create_reservation(['start_date' => $d1, 'end_date' => $d2] + $base, $today)['token'])['id'];
+    $pending = $mk('2027-01-05', '2027-01-06');
+    $a = $mk('2027-01-07', '2027-01-08');
+    $b = $mk('2027-01-09', '2027-01-10');
+    decline_reservation($a, '');
+    decline_reservation($b, '');
+    eq(0, delete_declined_reservations($pending));
+    eq(1, delete_declined_reservations($a));
+    eq([null, 0], [find_reservation($a), (int) db_one("SELECT COUNT(*) AS n FROM notifications WHERE event_key LIKE 'booking:{$a}:%'")['n']]);
+    delete_declined_reservations();
+    eq([null, 'pending', 0], [find_reservation($b), find_reservation($pending)['status'], (int) db_one("SELECT COUNT(*) AS n FROM reservations WHERE status = 'declined'")['n']]);
+});

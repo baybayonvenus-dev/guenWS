@@ -28,7 +28,15 @@ admin_page_head('fa-calendar-check', 'Reservations', 'Approve or decline guest r
         <a class="adm-status-chip<?= $on ? ' active' : '' ?>" href="<?= h($query(['status' => $value, 'page' => null])) ?>"<?= $on ? ' aria-current="true"' : '' ?>><i class="fas <?= $icon ?>" aria-hidden="true"></i> <?= $label ?></a>
         <?php endforeach; ?>
       </div>
-      <span class="pill pill-info adm-count-tabular"><i class="fas fa-hashtag" aria-hidden="true"></i> <?= $total ?> <?= $total === 1 ? 'booking' : 'bookings' ?></span>
+      <div class="adm-row-actions">
+        <span class="pill pill-info adm-count-tabular"><i class="fas fa-hashtag" aria-hidden="true"></i> <?= $total ?> <?= $total === 1 ? 'booking' : 'bookings' ?></span>
+        <?php if ($filters['status'] === 'declined' && $total > 0): ?>
+        <form method="POST" action="reservation.php" data-confirm-title="Delete all declined?" data-confirm="Permanently delete every declined reservation? This cannot be undone.">
+          <?= csrf_field() ?><input type="hidden" name="return" value="reservations.php?status=declined">
+          <button type="submit" class="btn-outline btn-mini adm-btn-warn" name="action" value="delete_all_declined"><i class="fas fa-trash" aria-hidden="true"></i> Delete all declined</button>
+        </form>
+        <?php endif; ?>
+      </div>
     </div>
     <form method="get" action="reservations.php" class="adm-filter-form" role="search">
       <input type="hidden" name="status" value="<?= h($filters['status']) ?>">
@@ -133,6 +141,12 @@ admin_page_head('fa-calendar-check', 'Reservations', 'Approve or decline guest r
                 <a class="btn-outline btn-mini" href="reservation.php?id=<?= (int) $r['id'] ?>">Details</a>
               <?php else: ?>
                 <a class="btn-outline btn-mini" href="reservation.php?id=<?= (int) $r['id'] ?>">Details</a>
+                <?php if ($r['status'] === 'declined'): ?>
+                <form method="POST" action="reservation.php" data-confirm-title="Delete this reservation?" data-confirm="Permanently delete <?= h($ref) ?> for <?= h($r['guest_name']) ?>? This cannot be undone.">
+                  <?= csrf_field() ?><input type="hidden" name="id" value="<?= (int) $r['id'] ?>"><input type="hidden" name="return" value="<?= h($returnUrl) ?>">
+                  <button type="submit" class="btn-outline btn-mini adm-btn-warn" name="action" value="delete"><i class="fas fa-trash" aria-hidden="true"></i> Delete</button>
+                </form>
+                <?php endif; ?>
               <?php endif; ?>
               </div>
             </td>

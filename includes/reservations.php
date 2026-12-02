@@ -148,6 +148,27 @@ function decline_reservation(int $id, string $note): ?string
         : 'Only pending requests can be declined.';
 }
 
+/** Permanently deletes declined reservations (one id, or all when $id is 0) and their notifications. Returns how many were deleted. */
+function delete_declined_reservations(int $id = 0): int
+{
+    $rows = $id > 0
+        ? db_all("SELECT id FROM reservations WHERE id = ? AND status = 'declined'", 'i', [$id])
+        : db_all("SELECT id FROM reservations WHERE status = 'declined'");
+    $db = db();
+    $db->beginTransaction();
+    try {
+        foreach ($rows as $row) {
+            db_run('DELETE FROM notifications WHERE event_key LIKE ?', 's', ['booking:' . (int) $row['id'] . ':%']);
+            db_run("DELETE FROM reservations WHERE id = ? AND status = 'declined'", 'i', [(int) $row['id']]);
+        }
+        $db->commit();
+    } catch (Throwable $e) {
+        $db->rollback();
+        throw $e;
+    }
+    return count($rows);
+}
+
 /**
  * @param array{q?:string,status?:string,from?:string,to?:string} $f
  * @return array{rows: array, total: int}

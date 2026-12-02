@@ -22,6 +22,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } elseif ($action === 'decline') {
         $error = decline_reservation($id, $note);
         flash($error === null ? 'success' : 'error', $error ?? "Reservation {$ref} declined.");
+    } elseif ($action === 'delete') {
+        $ok = delete_declined_reservations($id) === 1;
+        flash($ok ? 'success' : 'error', $ok ? "Reservation {$ref} deleted." : 'Only declined reservations can be deleted.');
+        if ($ok && str_starts_with($return, 'reservation.php')) {
+            $return = 'reservations.php?status=declined';
+        }
+    } elseif ($action === 'delete_all_declined') {
+        $n = delete_declined_reservations();
+        flash('success', $n === 0 ? 'No declined reservations to delete.' : "Deleted {$n} declined reservation" . ($n === 1 ? '' : 's') . '.');
     }
     redirect($return);
 }
